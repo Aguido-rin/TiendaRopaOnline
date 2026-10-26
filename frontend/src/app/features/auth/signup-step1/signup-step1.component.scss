@@ -1,0 +1,288 @@
+.signup-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  border-bottom: 1px solid var(--border-black);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+// Barra Lateral Izquierda
+.steps-sidebar {
+  width: 300px;
+  background-color: var(--brand-white);
+  border-right: 1px solid var(--brand-black);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--brand-black);
+    gap: 24px;
+    padding: 20px 16px;
+  }
+
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--brand-black);
+      font-weight: 700;
+
+      .sidebar-logo-img {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+      }
+    }
+
+    .step-counter {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+  }
+
+  .sidebar-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .sidebar-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .sidebar-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin-top: -16px;
+      text-transform: uppercase;
+    }
+  }
+
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--brand-black);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.2s ease-in-out;
+
+      &.active {
+        background-color: var(--fuchsia-accent);
+        color: var(--brand-white);
+        box-shadow: var(--shadow-solid);
+      }
+
+      &.disabled {
+        background-color: var(--brand-white);
+        color: rgba(17, 17, 17, 0.4);
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+// Contenedor Derecho con degradado cyberpunk
+.signup-content-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: linear-gradient(135deg, rgba(255, 42, 109, 0.55) 0%, rgba(17, 17, 17, 0.95) 100%), url('/img/screen.webp');
+  background-size: 160%;
+  background-position: 85% 15%;
+  background-repeat: no-repeat;
+
+  @media (max-width: 768px) {
+    padding: 32px 16px;
+  }
+}
+
+// Card de registro Neobrutalista
+.signup-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--brand-white);
+  border: 1px solid var(--brand-black);
+  box-shadow: var(--shadow-solid);
+  padding: 32px;
+
+  @media (max-width: 576px) {
+    padding: 20px 16px;
+  }
+
+  .signup-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--brand-black);
+    text-align: center;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+
+    @media (max-width: 576px) {
+      font-size: 32px;
+    }
+  }
+
+  .promo-banner {
+    background-color: var(--fuchsia-accent);
+    color: var(--brand-white);
+    border: 1px solid var(--brand-black);
+    padding: 8px 12px;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    box-shadow: 2px 2px 0px #111111;
+  }
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .form-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--brand-black);
+  }
+
+  .form-control {
+    width: 100%;
+    border: 1px solid var(--brand-black);
+    background-color: var(--bg-color);
+    padding: 12px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--brand-black);
+    transition: all 0.2s;
+
+    &::placeholder {
+      color: rgba(17, 17, 17, 0.4);
+    }
+
+    &:focus {
+      box-shadow: var(--shadow-solid);
+    }
+
+    &.is-invalid {
+      border-color: var(--fuchsia-accent);
+    }
+  }
+
+  .password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .password-control {
+      padding-right: 48px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--brand-black);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+
+      span {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+.signup-btn {
+  background-color: var(--fuchsia-accent);
+  color: var(--brand-white);
+  border: 1px solid var(--brand-black);
+  padding: 14px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: var(--shadow-solid);
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    box-shadow: var(--shadow-solid-hover);
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
+
+.login-redirect {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  text-align: center;
+  margin-top: 24px;
+
+  a {
+    color: var(--fuchsia-accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
