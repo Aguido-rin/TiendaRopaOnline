@@ -32,6 +32,15 @@ export class LoginComponent {
     this.showPassword = !this.showPassword;
   }
 
+  // Acceso directo a cuentas de prueba
+  loginAs(tipo: 'ADMIN' | 'CLIENTE'): void {
+    const creds = tipo === 'ADMIN'
+      ? { email: 'admin@tienda.com', password: 'admin' }
+      : { email: 'cliente@tienda.com', password: 'cliente' };
+    this.loginForm.patchValue(creds);
+    this.onSubmit();
+  }
+
   // === PROCESAR ENVÍO DEL FORMULARIO ===
   onSubmit(): void {
     if (this.loginForm.invalid) {
@@ -42,9 +51,13 @@ export class LoginComponent {
     this.errorMessage = '';
 
     this.authService.login(this.loginForm.value).subscribe({
-      next: () => {
+      next: (res) => {
         this.loading = false;
-        this.router.navigate(['/']);
+        if (res.user?.role?.name === 'ADMIN') {
+          this.router.navigate(['/admin-dashboard']);
+        } else {
+          this.router.navigate(['/']);
+        }
       },
       error: () => {
         this.loading = false;

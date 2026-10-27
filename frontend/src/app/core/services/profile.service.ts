@@ -1,92 +1,124 @@
 import { Injectable } from '@angular/core';
-import { ApiService } from './api.service';
 import { AuthService } from './auth.service';
 import { Observable, of } from 'rxjs';
-import { map, catchError, tap } from 'rxjs/operators';
+import { delay, tap } from 'rxjs/operators';
 import { User } from '../models/user.model';
+
+const PROFILE_KEY_PREFIX = 'tienda_perfil_';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProfileService {
-  // Caché en memoria para evitar llamadas redundantes o pérdidas temporales de sesión
-  private usuarioEnMemoria: User | null = null;
+  constructor(private readonly authService: AuthService) {}
 
-  constructor(
-    private readonly apiService: ApiService,
-    private readonly authService: AuthService
-  ) {}
-
-  // Obtener la información completa del usuario actual desde el backend
   obtenerDatosUsuario(email: string): Observable<User> {
-    if (this.usuarioEnMemoria && this.usuarioEnMemoria.email.toLowerCase() === email.toLowerCase()) {
-      return of(this.usuarioEnMemoria);
+    const key = `${PROFILE_KEY_PREFIX}${email.toLowerCase()}`;
+    const guardado = localStorage.getItem(key);
+
+    if (guardado) {
+      try {
+        const parsed = JSON.parse(guardado);
+        return of(parsed).pipe(delay(50));
+      } catch {}
     }
 
-    return this.apiService.get<User>(`user/email/${email}`).pipe(
-      map(usuarioEncontrado => {
-        this.usuarioEnMemoria = usuarioEncontrado;
-        return usuarioEncontrado;
-      }),
-      catchError(() => {
-        // Retornar objeto base de simulación en memoria (sin persistir en localStorage)
-        const namePart = email.split('@')[0];
-        const fullName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
-        const fallbackUser: User = {
-          id: 999,
-          fullName: fullName,
-          email: email,
-          phoneNumber: '+34 600 000 000'
-        };
-        this.usuarioEnMemoria = fallbackUser;
-        return of(fallbackUser);
-      })
-    );
-  }
+    const namePart = email.split('@')[0];
+    const fullName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
 
-  // Actualizar los datos del perfil
-  actualizarPerfil(id: number, datosActualizados: any): Observable<User> {
-    const email = datosActualizados.email || datosActualizados.correo;
-    
-    const userPayload: any = {
-      fullName: datosActualizados.nombreCompleto || datosActualizados.fullName,
+    // Perfil inicial por defecto
+    const defaultUser: User = {
+      id: Date.now(),
+      fullName: fullName === 'Admin' ? 'Administrador Tienda' : (fullName || 'Usuario Cliente'),
       email: email,
-      phoneNumber: datosActualizados.telefono || datosActualizados.phoneNumber
+      phoneNumber: '+51 987 654 321',
+      role: {
+        name: email.includes('admin') ? 'ADMIN' : 'CLIENTE'
+      },
+      direccionesJson: JSON.stringify([
+        {
+          id: 1,
+          tipo: 'ENVIO',
+          destinatario: fullName.toUpperCase(),
+          calle: 'Av. Larco 450, Dpto 502',
+          ubigeo: 'Miraflores (15074)',
+          ciudadPais: 'Lima, Perú',
+          telefono: '+51 987 654 321',
+          predeterminada: true
+        }
+      ]),
+      metodosPagoJson: JSON.stringify({
+        tarjetas: [
+          {
+            id: 1,
+            tipo: 'VISA',
+            numeroEnmascarado: '•••• •••• •••• 4242',
+            nombreTitular: fullName.toUpperCase(),
+            expiracion: '12/28',
+            predeterminado: true
+          }
+        ],
+        monederos: [
+          {
+            id: 2,
+            tipo: 'YAPE',
+            telefonoEnmascarado: '987 ••• 321',
+            titular: fullName
+          }
+        ]
+      }),
+      wishlistJson: JSON.stringify([
+        {
+          id: 1,
+          nombre: 'Casaca Denim Vintage Oversize',
+          descripcion: 'Casaca denim de corte oversize en algodón peruano.',
+          precio: 189.90,
+          stock: 12,
+          imagenUrl: '/img/img1.webp',
+          categoria: 'Casacas'
+        }
+      ])
     };
 
-    if (datosActualizados.nuevaContasenia) {
-      userPayload.password = datosActualizados.nuevaContasenia;
+    localStorage.setItem(key, JSON.stringify(defaultUser));
+    return of(defaultUser).pipe(delay(50));
+  }
+
+  actualizarPerfil(id: number, datosActualizados: any): Observable<User> {
+    const email = datosActualizados.email || datosActualizados.correo || 'cliente@tienda.com';
+    const key = `${PROFILE_KEY_PREFIX}${email.toLowerCase()}`;
+
+    let usuarioActual: User = {
+      id: id,
+      fullName: datosActualizados.nombreCompleto || datosActualizados.fullName || 'Usuario',
+      email: email,
+      phoneNumber: datosActualizados.telefono || datosActualizados.phoneNumber || ''
+    };
+
+    const guardado = localStorage.getItem(key);
+    if (guardado) {
+      try {
+        usuarioActual = { ...JSON.parse(guardado), ...usuarioActual };
+      } catch {}
     }
 
-    if (id && id !== 999) {
-      return this.apiService.put<User>(`user/${id}`, userPayload).pipe(
-        tap(user => {
-          this.usuarioEnMemoria = user;
-          this.authService.updateCurrentUserSubject(user);
-        }),
-        catchError(error => {
-          console.warn('Fallo en el guardado del backend. Aplicando cambio temporal en memoria.');
-          const fallbackUser: User = {
-            id: id,
-            fullName: userPayload.fullName,
-            email: userPayload.email,
-            phoneNumber: userPayload.phoneNumber
-          };
-          this.usuarioEnMemoria = fallbackUser;
-          this.authService.updateCurrentUserSubject(fallbackUser);
-          return of(fallbackUser);
-        })
-      );
-    } else {
-      const fallbackUser: User = {
-        id: 999,
-        fullName: userPayload.fullName,
-        email: userPayload.email,
-        phoneNumber: userPayload.phoneNumber
-      };
-      this.usuarioEnMemoria = fallbackUser;
-      this.authService.updateCurrentUserSubject(fallbackUser);
-      return of(fallbackUser);
+    if (datosActualizados.direccionesJson !== undefined) {
+      usuarioActual.direccionesJson = datosActualizados.direccionesJson;
     }
+    if (datosActualizados.metodosPagoJson !== undefined) {
+      usuarioActual.metodosPagoJson = datosActualizados.metodosPagoJson;
+    }
+    if (datosActualizados.wishlistJson !== undefined) {
+      usuarioActual.wishlistJson = datosActualizados.wishlistJson;
+    }
+
+    localStorage.setItem(key, JSON.stringify(usuarioActual));
+
+    return of(usuarioActual).pipe(
+      delay(50),
+      tap(u => {
+        this.authService.updateCurrentUserSubject(u);
+      })
+    );
   }
 }

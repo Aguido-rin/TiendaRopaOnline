@@ -6,14 +6,31 @@
         <a class="bolsa-continue-link" routerLink="/catalogo">Seguir Comprando</a>
     </div>
 
+    <!-- Pantalla de Éxito al Comprar (Simulada en JS) -->
+    <div class="success-state text-center" *ngIf="compraCompletada" style="padding: 48px; border: 2px solid #000; background-color: #fff; box-shadow: var(--shadow-solid); margin-bottom: 32px;">
+        <span class="material-symbols-outlined" style="font-size: 64px; color: #28a745; margin-bottom: 16px;">verified</span>
+        <h2 style="font-family: var(--font-syne); text-transform: uppercase; margin-bottom: 8px;">¡PEDIDO REGISTRADO CON ÉXITO!</h2>
+        <p style="font-size: 16px; color: #555; margin-bottom: 24px;">
+            Tu orden <strong>#{{ pedidoGeneradoId }}</strong> ha sido guardada en tu cuenta y está en estado <strong>PENDIENTE</strong>.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+            <button (click)="irAPedidos()" style="padding: 12px 24px; background: #000; color: #fff; border: 1px solid #000; font-weight: bold; cursor: pointer;">
+                VER MIS PEDIDOS
+            </button>
+            <a routerLink="/catalogo" style="padding: 12px 24px; background: #fff; color: #000; border: 1px solid #000; font-weight: bold; text-decoration: none;">
+                SEGUIR COMPRANDO
+            </a>
+        </div>
+    </div>
+
     <!-- Empty Bolsa State -->
-    <div class="empty-state text-center" *ngIf="cartItems.length === 0" style="padding: 48px; border: 1px solid var(--brand-black); background-color: var(--brand-white); box-shadow: var(--shadow-solid);">
+    <div class="empty-state text-center" *ngIf="cartItems.length === 0 && !compraCompletada" style="padding: 48px; border: 1px solid var(--brand-black); background-color: var(--brand-white); box-shadow: var(--shadow-solid);">
         <p>Tu bolsa de compras está vacía.</p>
-        <a routerLink="/catalogo" class="store-btn" style="display: inline-block; margin-top: 16px; padding: 12px 24px; border: 1px solid var(--brand-black); background-color: var(--brand-black); color: var(--brand-white); font-weight: 700;">EXPLORAR CATÁLOGO</a>
+        <a routerLink="/catalogo" class="store-btn" style="display: inline-block; margin-top: 16px; padding: 12px 24px; border: 1px solid var(--brand-black); background-color: var(--brand-black); color: var(--brand-white); font-weight: 700; text-decoration: none;">EXPLORAR CATÁLOGO</a>
     </div>
 
     <!-- Cart Table -->
-    <div class="bolsa-table-container" *ngIf="cartItems.length > 0">
+    <div class="bolsa-table-container" *ngIf="cartItems.length > 0 && !compraCompletada">
         
         <!-- Header Row -->
         <div class="bolsa-table-header">
@@ -31,7 +48,8 @@
                     <img 
                       [alt]="item.producto.nombre" 
                       class="bolsa-item-img" 
-                      [src]="item.producto.imagenUrl || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop'"
+                      [src]="item.producto.imagenUrl || '/img/img1.webp'"
+                      onerror="this.src='/img/img1.webp'"
                     >
                 </div>
                 <div class="bolsa-item-details">
@@ -69,10 +87,16 @@
 
         </div>
 
+        <div style="display: flex; justify-content: flex-end; padding: 12px 0;">
+            <button (click)="vaciarBolsa()" style="background: none; border: none; color: #dc3545; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline;">
+                Vaciar toda la bolsa
+            </button>
+        </div>
+
     </div>
 
     <!-- Shipping Calculator & Payment Summary -->
-    <div class="bolsa-bottom-grid" *ngIf="cartItems.length > 0">
+    <div class="bolsa-bottom-grid" *ngIf="cartItems.length > 0 && !compraCompletada">
         
         <!-- Shipping Calculator -->
         <div class="bolsa-shipping-calc">
@@ -87,11 +111,12 @@
                     </select>
                 </div>
                 <div class="bolsa-form-group">
-                    <label class="bolsa-form-label">Provincia</label>
+                    <label class="bolsa-form-label">Provincia / Región</label>
                     <select class="bolsa-form-select">
-                        <option>Lima Metropolitana</option>
+                        <option>Lima Metropolitana (Envío Gratis > S/ 150)</option>
                         <option>Arequipa</option>
                         <option>Cusco</option>
+                        <option>Trujillo</option>
                     </select>
                 </div>
                 <div class="bolsa-form-group">
@@ -109,10 +134,10 @@
             <div class="bolsa-payment-details">
                 <h2 class="bolsa-payment-label">Total estimado</h2>
                 <p class="bolsa-payment-total">S/ {{ totalPrice | number:'1.2-2' }} <span>PEN</span></p>
-                <p class="bolsa-payment-note">Impuestos incluidos. Los gastos de envío se calculan en la pantalla de pago.</p>
+                <p class="bolsa-payment-note">Impuestos incluidos. Envío estándar gratuito por compras en Lima.</p>
             </div>
             <button class="bolsa-pay-btn" (click)="onPayOrder()" [disabled]="loading">
-              {{ loading ? 'PROCESANDO...' : 'PAGAR PEDIDO' }}
+              {{ loading ? 'PROCESANDO ORDEN...' : 'FINALIZAR COMPRA' }}
             </button>
         </div>
 

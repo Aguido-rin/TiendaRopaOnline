@@ -1,56 +1,79 @@
-<main class="admin-container" style="padding: 2rem; max-width: 900px; margin: auto; font-family: sans-serif;">
+<main class="admin-container" style="padding: 2rem; max-width: 1000px; margin: auto; font-family: sans-serif;">
+
+  <!-- Breadcrumbs & Quick links -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 12px;">
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <a routerLink="/admin-dashboard" style="color: #111; font-weight: bold; text-decoration: none;">← Panel de Control</a>
+      <span style="color: #ccc;">/</span>
+      <span style="color: #666;">Gestión de Productos</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button (click)="restaurarCatalogoOriginal()" style="padding: 8px 14px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer;">
+        🔄 Restablecer Productos Demo
+      </button>
+      <a routerLink="/catalogo" style="padding: 8px 14px; background: #000; color: #fff; text-decoration: none; border-radius: 4px; font-size: 13px; font-weight: 600;">
+        👁️ Ver Catálogo en Tienda
+      </a>
+    </div>
+  </div>
 
   <h2 style="margin-bottom: 1.5rem; text-align: center;">
-    {{ modoEdicion ? 'Editar Producto' : 'Panel de Administrador - Nuevo Producto' }}
+    {{ modoEdicion ? 'Editar Prenda del Catálogo' : 'Registrar Nueva Prenda en el Catálogo' }}
   </h2>
 
-  <div *ngIf="mensaje" style="padding: 1rem; margin-bottom: 1rem; background-color: #f0f0f0; border-radius: 4px; text-align: center; font-weight: bold;">
+  <div *ngIf="mensaje" style="padding: 1rem; margin-bottom: 1.5rem; background-color: #e6f7ff; border: 1px solid #91d5ff; border-radius: 4px; text-align: center; font-weight: bold; color: #0050b3;">
     {{ mensaje }}
   </div>
 
-  <form (ngSubmit)="onSubmit()" #productoForm="ngForm" style="display: flex; flex-direction: column; gap: 1.2rem; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 3rem;">
+  <form (ngSubmit)="onSubmit()" #productoForm="ngForm" style="display: flex; flex-direction: column; gap: 1.2rem; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.06); border: 1px solid #eee; margin-bottom: 3rem;">
 
     <div>
-      <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Nombre del Producto *</label>
-      <input type="text" name="nombre" [(ngModel)]="nuevoProducto.nombre" required style="width: 100%; padding: 0.8rem; box-sizing: border-box;">
+      <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Nombre de la Prenda *</label>
+      <input type="text" name="nombre" [(ngModel)]="nuevoProducto.nombre" required placeholder="Ej: Casaca Denim Negra Oversize" style="width: 100%; padding: 0.8rem; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
     </div>
 
     <div>
-      <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Descripción</label>
-      <textarea name="descripcion" [(ngModel)]="nuevoProducto.descripcion" style="width: 100%; padding: 0.8rem; box-sizing: border-box; min-height: 80px;"></textarea>
+      <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Descripción de Materiales y Ajuste</label>
+      <textarea name="descripcion" [(ngModel)]="nuevoProducto.descripcion" placeholder="Ej: Confeccionada en algodón orgánico con acabado desgastado..." style="width: 100%; padding: 0.8rem; box-sizing: border-box; min-height: 80px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;"></textarea>
     </div>
 
-    <div style="display: flex; gap: 1rem;">
-      <div style="flex: 1;">
-        <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Precio (S/.) *</label>
-        <input type="number" name="precio" [(ngModel)]="nuevoProducto.precio" required min="0.1" step="0.01" style="width: 100%; padding: 0.8rem; box-sizing: border-box;">
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 160px;">
+        <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Precio (S/ PEN) *</label>
+        <input type="number" name="precio" [(ngModel)]="nuevoProducto.precio" required min="1" step="0.5" style="width: 100%; padding: 0.8rem; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
       </div>
-      <div style="flex: 1;">
-        <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Stock inicial *</label>
-        <input type="number" name="stock" [(ngModel)]="nuevoProducto.stock" required min="0" style="width: 100%; padding: 0.8rem; box-sizing: border-box;">
+      <div style="flex: 1; min-width: 160px;">
+        <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Stock Disponible *</label>
+        <input type="number" name="stock" [(ngModel)]="nuevoProducto.stock" required min="0" style="width: 100%; padding: 0.8rem; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+      <div style="flex: 1; min-width: 160px;">
+        <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Categoría</label>
+        <select name="categoria" [(ngModel)]="nuevoProducto.categoria" style="width: 100%; padding: 0.8rem; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; background: #fff;">
+          <option value="Casacas">Casacas</option>
+          <option value="Faldas">Faldas</option>
+          <option value="Polos">Polos</option>
+          <option value="Corsets">Corsets</option>
+          <option value="General">General / Accesorios</option>
+        </select>
       </div>
     </div>
 
-    <div>
-      <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Categoría</label>
-      <input type="text" name="categoria" [(ngModel)]="nuevoProducto.categoria" placeholder="Ej: Chompa, Pantalon..." style="width: 100%; padding: 0.8rem; box-sizing: border-box;">
-    </div>
-
-    <div style="border: 1px dashed #ccc; padding: 1.5rem; text-align: center; border-radius: 4px;">
-      <label style="display: block; font-weight: bold; margin-bottom: 1rem;">
-        {{ modoEdicion ? 'Imagen Actual' : 'Subir Imagen del Producto' }}
+    <div style="border: 2px dashed #ddd; padding: 1.5rem; text-align: center; border-radius: 6px; background: #fafafa;">
+      <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">
+        Fotografía de la Prenda
       </label>
+      <p style="font-size: 13px; color: #666; margin-bottom: 1rem;">Selecciona una imagen desde tu dispositivo para vista previa automática</p>
 
-      <input *ngIf="!modoEdicion" type="file" (change)="onFileSelected($event)" accept="image/*" style="width: 100%; cursor: pointer;">
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" style="cursor: pointer; max-width: 300px;">
 
       <div *ngIf="imagenPreview" style="margin-top: 1rem;">
-        <img [src]="imagenPreview" alt="Vista previa" style="max-width: 100%; max-height: 200px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;">
+        <img [src]="imagenPreview" alt="Vista previa" style="max-width: 100%; max-height: 200px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
       </div>
     </div>
 
     <div style="display: flex; gap: 1rem; margin-top: 1rem;">
       <button type="submit" [disabled]="!productoForm.form.valid" style="flex: 1; padding: 1rem; background-color: #111; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: background 0.3s;">
-        {{ modoEdicion ? 'Actualizar Producto' : 'Registrar Producto' }}
+        {{ modoEdicion ? 'Guardar Cambios' : 'Registrar en Catálogo' }}
       </button>
 
       <button *ngIf="modoEdicion" type="button" (click)="cancelarEdicion()" style="flex: 1; padding: 1rem; background-color: #dc3545; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">
@@ -59,39 +82,47 @@
     </div>
   </form>
 
-  <hr style="border: 1px solid #eee; margin-bottom: 2rem;">
-  <h2 style="margin-bottom: 1.5rem;">Gestión de Productos</h2>
+  <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 2rem;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h3 style="margin: 0;">Prendas Registradas ({{ productos.length }})</h3>
+  </div>
 
-  <div style="overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+  <div style="overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.06); border: 1px solid #eee;">
     <table style="width: 100%; border-collapse: collapse; text-align: left;">
       <thead>
-      <tr style="background-color: #f8f9fa; border-bottom: 2px solid #ddd;">
+      <tr style="background-color: #f8f9fa; border-bottom: 2px solid #eee;">
         <th style="padding: 1rem;">ID</th>
-        <th style="padding: 1rem;">Imagen</th>
-        <th style="padding: 1rem;">Nombre</th>
+        <th style="padding: 1rem;">Foto</th>
+        <th style="padding: 1rem;">Prenda</th>
+        <th style="padding: 1rem;">Categoría</th>
         <th style="padding: 1rem;">Precio</th>
         <th style="padding: 1rem;">Stock</th>
         <th style="padding: 1rem; text-align: center;">Acciones</th>
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let prod of productos" style="border-bottom: 1px solid #eee;">
-        <td style="padding: 1rem;">{{ prod.id }}</td>
+      <tr *ngFor="let prod of productos" style="border-bottom: 1px solid #f0f0f0;">
+        <td style="padding: 1rem; color: #888;">#{{ prod.id }}</td>
         <td style="padding: 1rem;">
-          <img [src]="prod.imagenUrl || 'https://via.placeholder.com/50'" alt="img" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+          <img [src]="prod.imagenUrl || '/img/img1.webp'" alt="img" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" onerror="this.src='/img/img1.webp'">
         </td>
         <td style="padding: 1rem; font-weight: bold;">{{ prod.nombre }}</td>
-        <td style="padding: 1rem;">S/. {{ prod.precio }}</td>
+        <td style="padding: 1rem;"><span style="background: #f0f0f0; padding: 3px 8px; border-radius: 3px; font-size: 12px;">{{ prod.categoria || 'General' }}</span></td>
+        <td style="padding: 1rem;"><strong>S/ {{ prod.precio | number:'1.2-2' }}</strong></td>
         <td style="padding: 1rem;">
-          <span [style.color]="prod.stock === 0 ? 'red' : 'green'">{{ prod.stock }}</span>
+          <span [style.color]="prod.stock === 0 ? '#dc3545' : '#28a745'" style="font-weight: bold;">
+            {{ prod.stock > 0 ? prod.stock + ' unid.' : 'Agotado' }}
+          </span>
         </td>
         <td style="padding: 1rem; text-align: center;">
-          <button (click)="editarProducto(prod)" style="padding: 0.5rem 1rem; background-color: #0d6efd; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 0.5rem;">Editar</button>
-          <button (click)="eliminarProducto(prod.id)" style="padding: 0.5rem 1rem; background-color: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">Eliminar</button>
+          <button (click)="editarProducto(prod)" style="padding: 0.5rem 1rem; background-color: #000; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 0.5rem; font-size: 12px; font-weight: bold;">Editar</button>
+          <button (click)="eliminarProducto(prod.id)" style="padding: 0.5rem 1rem; background-color: #fff; color: #dc3545; border: 1px solid #dc3545; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;">Eliminar</button>
         </td>
       </tr>
       <tr *ngIf="productos.length === 0">
-        <td colspan="6" style="padding: 2rem; text-align: center; color: #666;">No hay productos registrados en el catálogo.</td>
+        <td colspan="7" style="padding: 3rem; text-align: center; color: #666;">
+          No hay prendas registradas en el catálogo. Usa el botón superior para restablecer los productos demo.
+        </td>
       </tr>
       </tbody>
     </table>

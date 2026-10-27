@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { ProductoService } from '../core/services/producto.service';
 import { Producto } from '../core/models/producto.model';
 
 @Component({
   selector: 'app-admin-producto',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './admin-producto.component.html',
   styleUrls: ['./admin-producto.component.scss']
 })
@@ -25,18 +26,15 @@ export class AdminProductoComponent implements OnInit {
   imagenPreview: string | ArrayBuffer | null = null;
   mensaje: string = '';
 
-  // Nuevas variables para la tabla y edición
   productos: Producto[] = [];
   modoEdicion: boolean = false;
   productoEnEdicionId?: number;
 
-  constructor(private productoService: ProductoService) {}
+  constructor(private readonly productoService: ProductoService) {}
 
   ngOnInit(): void {
     this.cargarProductos();
   }
-
-  // --- MÉTODOS DE LECTURA Y ELIMINACIÓN ---
 
   cargarProductos(): void {
     this.productoService.getProductos().subscribe({
@@ -48,11 +46,11 @@ export class AdminProductoComponent implements OnInit {
   eliminarProducto(id?: number): void {
     if (!id) return;
 
-    if (confirm('¿Estás seguro de que deseas eliminar este producto permanentemente?')) {
+    if (confirm('¿Estás seguro de que deseas eliminar este producto del catálogo?')) {
       this.productoService.deleteProducto(id).subscribe({
         next: () => {
           this.mensaje = 'Producto eliminado correctamente.';
-          this.cargarProductos(); // Recargamos la tabla
+          this.cargarProductos();
         },
         error: (err) => {
           console.error(err);
@@ -62,18 +60,12 @@ export class AdminProductoComponent implements OnInit {
     }
   }
 
-  // --- MÉTODOS DE EDICIÓN ---
-
   editarProducto(producto: Producto): void {
     this.modoEdicion = true;
     this.productoEnEdicionId = producto.id;
-
-    // Clonamos el producto para que los cambios en el input no afecten la tabla hasta guardar
     this.nuevoProducto = { ...producto };
     this.imagenPreview = producto.imagenUrl || null;
     this.archivoSeleccionado = null;
-
-    // Hacemos scroll hacia arriba para ver el formulario
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -82,8 +74,6 @@ export class AdminProductoComponent implements OnInit {
     this.productoEnEdicionId = undefined;
     this.limpiarFormulario();
   }
-
-  // --- MÉTODOS DE GUARDADO (CREAR / ACTUALIZAR) ---
 
   onFileSelected(event: any): void {
     const file: File = event.target.files[0];
@@ -102,7 +92,10 @@ export class AdminProductoComponent implements OnInit {
     }
 
     if (this.modoEdicion && this.productoEnEdicionId) {
-      // LÓGICA DE ACTUALIZACIÓN (Envía JSON clásico)
+      if (this.imagenPreview) {
+        this.nuevoProducto.imagenUrl = this.imagenPreview as string;
+      }
+
       this.productoService.updateProducto(this.productoEnEdicionId, this.nuevoProducto).subscribe({
         next: () => {
           this.mensaje = '¡Producto actualizado con éxito!';
@@ -116,28 +109,38 @@ export class AdminProductoComponent implements OnInit {
       });
 
     } else {
-      // LÓGICA DE CREACIÓN (Envía FormData con Imagen)
       const formData = new FormData();
       formData.append('nombre', this.nuevoProducto.nombre);
-      formData.append('descripcion', this.nuevoProducto.descripcion);
+      formData.append('descripcion', this.nuevoProducto.descripcion || '');
       formData.append('precio', this.nuevoProducto.precio.toString());
       formData.append('stock', this.nuevoProducto.stock.toString());
-      formData.append('categoria', this.nuevoProducto.categoria || '');
+      formData.append('categoria', this.nuevoProducto.categoria || 'General');
 
       if (this.archivoSeleccionado) {
         formData.append('imagen', this.archivoSeleccionado);
+      } else if (this.nuevoProducto.imagenUrl) {
+        formData.append('imagenUrl', this.nuevoProducto.imagenUrl);
       }
 
       this.productoService.createProductoConImagen(formData).subscribe({
         next: () => {
-          this.mensaje = '¡Producto e imagen registrados con éxito!';
+          this.mensaje = '¡Producto registrado con éxito!';
           this.limpiarFormulario();
-          this.cargarProductos(); // Recargamos la tabla
+          this.cargarProductos();
         },
         error: (err) => {
           console.error(err);
-          this.mensaje = 'Error al registrar el producto. Revisa la consola.';
+          this.mensaje = 'Error al registrar el producto.';
         }
+      });
+    }
+  }
+
+  restaurarCatalogoOriginal(): void {
+    if (confirm('¿Restablecer el catálogo completo a los 8 productos originales de muestra?')) {
+      this.productoService.restaurarCatalogo().subscribe(() => {
+        this.mensaje = 'Catálogo restablecido correctamente.';
+        this.cargarProductos();
       });
     }
   }

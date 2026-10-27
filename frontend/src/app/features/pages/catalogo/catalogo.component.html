@@ -1,30 +1,65 @@
 <main class="catalog-main-container" id="catalogo-view">
+
+    <!-- Notificación Toast Flotante -->
+    <div *ngIf="toastMensaje" style="position: fixed; bottom: 24px; right: 24px; background: #000; color: #fff; padding: 14px 24px; border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9999; display: flex; align-items: center; gap: 10px; font-weight: 600; border-left: 4px solid #ff007f;">
+        <span class="material-symbols-outlined" style="color: #ff007f; font-size: 20px;">check_circle</span>
+        <span>{{ toastMensaje }}</span>
+    </div>
     
     <!-- Page Title & Filter Bar -->
     <section class="catalog-header-section">
         <div class="catalog-header-top">
-            <h1 class="catalog-title">Catálogo</h1>
-            <span class="catalog-product-count">{{ productos.length }} productos</span>
+            <div>
+                <h1 class="catalog-title">Catálogo</h1>
+                <p style="margin: 4px 0 0 0; color: #777; font-size: 14px;">Explora las colecciones exclusivas de temporada</p>
+            </div>
+            <span class="catalog-product-count">{{ productos.length }} productos disponibles</span>
+        </div>
+
+        <!-- Barra de búsqueda local rápida -->
+        <div style="display: flex; gap: 10px; margin-bottom: 12px; max-width: 500px;">
+            <input 
+              type="text" 
+              [(ngModel)]="terminoBusqueda" 
+              (input)="onSearchChange()" 
+              placeholder="Buscar por nombre, tejido o estilo..." 
+              style="flex: 1; padding: 10px 14px; border: 1px solid var(--border-black); background: #fff; font-family: inherit; font-size: 14px;"
+            />
+            <button 
+              *ngIf="terminoBusqueda || categoriaSeleccionada !== 'Todas'" 
+              (click)="limpiarFiltros()" 
+              style="padding: 10px 14px; background: #f0f0f0; border: 1px solid #ccc; cursor: pointer; font-size: 13px; font-weight: 600;">
+              Limpiar
+            </button>
         </div>
         
         <div class="catalog-filters-wrapper">
+            <!-- Filtros por categoría interactivos -->
             <div class="catalog-filters-group">
-                <span class="catalog-filter-label">Filtrar:</span>
-                <button class="catalog-filter-btn">
-                    Tipo de producto <span class="material-symbols-outlined">expand_more</span>
-                </button>
-                <button class="catalog-filter-btn">
-                    Tamaño <span class="material-symbols-outlined">expand_more</span>
-                </button>
-                <button class="catalog-filter-btn">
-                    Más filtros <span class="material-symbols-outlined">expand_more</span>
+                <span class="catalog-filter-label">Categorías:</span>
+                <button 
+                  *ngFor="let cat of categoriasDisponibles" 
+                  class="catalog-filter-btn" 
+                  [style.background-color]="categoriaSeleccionada === cat ? '#000' : 'var(--surface)'"
+                  [style.color]="categoriaSeleccionada === cat ? '#fff' : 'var(--on-surface)'"
+                  (click)="seleccionarCategoria(cat)"
+                >
+                    {{ cat }}
                 </button>
             </div>
+
+            <!-- Ordenamiento interactivo -->
             <div class="catalog-filters-group">
-                <span class="catalog-filter-label">Ordenar por:</span>
-                <button class="catalog-filter-btn">
-                    Relevancia <span class="material-symbols-outlined">expand_more</span>
-                </button>
+                <span class="catalog-filter-label">Ordenar:</span>
+                <select 
+                  [(ngModel)]="criterioOrden" 
+                  (change)="aplicarFiltrosYOrden()" 
+                  style="padding: 8px 14px; border: 1px solid var(--border-black); background: var(--surface); font-family: inherit; font-size: 13px; font-weight: 600; text-transform: uppercase; cursor: pointer;">
+                    <option value="relevancia">Relevancia</option>
+                    <option value="precio-asc">Precio: Menor a Mayor</option>
+                    <option value="precio-desc">Precio: Mayor a Menor</option>
+                    <option value="nombre">Nombre: A - Z</option>
+                </select>
             </div>
         </div>
     </section>
@@ -39,7 +74,17 @@
             <p>{{ errorMessage }}</p>
         </div>
 
-        <div class="catalog-grid" *ngIf="!loading && !errorMessage">
+        <!-- Estado vacío -->
+        <div *ngIf="!loading && productos.length === 0" style="padding: 60px 20px; text-align: center;">
+            <span class="material-symbols-outlined" style="font-size: 48px; color: #888; margin-bottom: 12px;">search_off</span>
+            <h3 style="margin-bottom: 8px;">No se encontraron prendas con esos criterios</h3>
+            <p style="color: #666; margin-bottom: 20px;">Prueba a seleccionar otra categoría o limpia el buscador.</p>
+            <button (click)="limpiarFiltros()" style="padding: 10px 20px; background: #000; color: #fff; border: none; cursor: pointer; font-weight: bold;">
+                Ver Todo el Catálogo
+            </button>
+        </div>
+
+        <div class="catalog-grid" *ngIf="!loading && productos.length > 0">
             
             <!-- Product Card Dynamic Loop -->
             <article 
@@ -51,21 +96,25 @@
                     <img 
                       [alt]="prod.nombre" 
                       class="catalog-product-img" 
-                      [src]="prod.imagenUrl || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop'"
+                      [src]="prod.imagenUrl || '/img/img1.webp'"
+                      onerror="this.src='/img/img1.webp'"
                     >
                     <div class="catalog-badges" *ngIf="prod.stock <= 3 && prod.stock > 0">
-                        <span class="catalog-badge-primary">ÚLTIMAS UNIDADES</span>
+                        <span class="catalog-badge-primary">ÚLTIMAS {{ prod.stock }} UNID.</span>
                     </div>
                     <div class="catalog-badges" *ngIf="prod.stock === 0">
                         <span class="catalog-badge-surface">AGOTADO</span>
                     </div>
                     <div class="catalog-quick-add-wrapper">
                         <button class="catalog-quick-add-btn" (click)="onAddToCart(prod, $event)">
-                            <span class="material-symbols-outlined">add</span> QUICK ADD
+                            <span class="material-symbols-outlined">add_shopping_cart</span> AGREGAR A BOLSA
                         </button>
                     </div>
                 </div>
                 <div class="catalog-product-details">
+                    <div style="font-size: 11px; text-transform: uppercase; color: #888; margin-bottom: 4px; letter-spacing: 0.5px;">
+                        {{ prod.categoria || 'Colección General' }}
+                    </div>
                     <h3 class="catalog-product-title">{{ prod.nombre }}</h3>
                     <p class="catalog-product-price">S/. {{ prod.precio | number:'1.2-2' }} PEN</p>
                 </div>
@@ -73,12 +122,6 @@
 
         </div>
         
-        <!-- Load More Action -->
-        <div class="catalog-load-more-wrapper" *ngIf="!loading && productos.length > 0">
-            <button class="catalog-load-more-btn">
-                Cargar más productos
-            </button>
-        </div>
     </section>
 
 </main>

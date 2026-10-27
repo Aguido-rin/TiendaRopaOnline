@@ -17,12 +17,25 @@
           <img src="/img/logoTIENDADEROPA.webp" alt="Tienda de Ropa Online" class="form-logo-img">
         </a>
       </div>
-      <p class="form-subtitle">INICIA SESIÓN PARA DESBLOQUEAR LOS PRODUCTOS EXCLUSIVOS</p>
+      <p class="form-subtitle">INICIA SESIÓN PARA GESTIONAR TU CUENTA O ADMINISTRAR LA TIENDA</p>
+
+      <!-- Botones de acceso rápido para demostración -->
+      <div style="background: #f7f7f7; border: 1px dashed #ccc; padding: 12px; margin-bottom: 20px; border-radius: 4px;">
+        <span style="font-size: 11px; font-weight: bold; text-transform: uppercase; color: #666; display: block; margin-bottom: 8px;">Acceso Rápido Demo (1 clic):</span>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" (click)="loginAs('ADMIN')" style="flex: 1; padding: 8px; background: #111; color: #fff; border: none; font-size: 12px; font-weight: bold; cursor: pointer; border-radius: 3px;">
+            👤 Modo Admin
+          </button>
+          <button type="button" (click)="loginAs('CLIENTE')" style="flex: 1; padding: 8px; background: #e0e0e0; color: #111; border: 1px solid #bbb; font-size: 12px; font-weight: bold; cursor: pointer; border-radius: 3px;">
+            🛍️ Modo Cliente
+          </button>
+        </div>
+      </div>
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
         <div class="form-group">
           <label class="form-label" for="email">CORREO</label>
-          <input type="email" id="email" formControlName="email" placeholder="YOU@EXAMPLE.COM" class="form-control"
+          <input type="email" id="email" formControlName="email" placeholder="admin@tienda.com o tu@correo.com" class="form-control"
             [class.is-invalid]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" />
         </div>
 
@@ -53,17 +66,16 @@
       <!-- Conectarse con -->
       <div class="social-login-section">
         <div class="social-divider">
-          <span>CONÉCTATE CON</span>
+          <span>O CONÉCTATE CON</span>
         </div>
         <div class="social-buttons-grid">
-          <!-- ICONOS DE MARCAS -->
-          <button type="button" class="social-btn">
+          <button type="button" class="social-btn" (click)="loginAs('CLIENTE')">
             <i class="fa-brands fa-apple"></i>
           </button>
-          <button type="button" class="social-btn">
+          <button type="button" class="social-btn" (click)="loginAs('CLIENTE')">
             <i class="fa-brands fa-google"></i>
           </button>
-          <button type="button" class="social-btn">
+          <button type="button" class="social-btn" (click)="loginAs('CLIENTE')">
             <i class="fa-brands fa-tiktok"></i>
           </button>
         </div>

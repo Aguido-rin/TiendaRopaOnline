@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import {AdminProductoComponent} from './admin-producto/admin-producto.component';
+import { AdminProductoComponent } from './admin-producto/admin-producto.component';
 import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
@@ -70,6 +70,7 @@ export const routes: Routes = [
         (m) => m.TerminosCondicionesComponent,
       ),
   },
+  // Rutas administrativas
   {
     path: 'admin-dashboard',
     loadComponent: () =>
@@ -79,9 +80,17 @@ export const routes: Routes = [
     canActivate: [adminGuard],
   },
   {
+    path: 'admin/pedidos',
+    loadComponent: () =>
+      import('./features/pages/admin/admin-dashboard/admin-dashboard.component').then(
+        (m) => m.AdminDashboardComponent,
+      ),
+    canActivate: [adminGuard],
+  },
+  {
     path: 'admin/productos',
     component: AdminProductoComponent,
-    canActivate: [adminGuard]
+    canActivate: [adminGuard],
   },
   // Redirección por defecto
   {

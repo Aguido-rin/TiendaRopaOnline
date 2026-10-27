@@ -7,10 +7,16 @@
     <div class="search-container">
       <span
         class="material-symbols-outlined"
-        style="font-size: 20px; margin-right: 8px"
-      >search</span
-      >
-      <input class="search-input" placeholder="Buscar..." type="text" />
+        style="font-size: 20px; margin-right: 8px; cursor: pointer;"
+        (click)="onSearch()"
+      >search</span>
+      <input 
+        class="search-input" 
+        placeholder="Buscar prendas..." 
+        type="text" 
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()"
+      />
     </div>
   </div>
 
@@ -37,16 +43,12 @@
 
       <div class="dropdown-wrapper">
         <div class="dropdown-menu">
-          <a class="dropdown-item" routerLink="/catalogo"
-          >-LO NUEVO: Otoño-Invierno</a
-          >
-          <a class="dropdown-item" routerLink="/catalogo">-Casacas</a>
-          <a class="dropdown-item" routerLink="/catalogo">-Faldas</a>
-          <a class="dropdown-item" routerLink="/catalogo">-Polos</a>
-          <a class="dropdown-item" routerLink="/catalogo">-Corsets</a>
-          <a class="dropdown-item highlight" routerLink="/catalogo"
-          >-Ofertas! Última oportunidad</a
-          >
+          <a class="dropdown-item" routerLink="/catalogo">-LO NUEVO: Otoño-Invierno</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Casacas' }">-Casacas</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Faldas' }">-Faldas</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Polos' }">-Polos</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Corsets' }">-Corsets</a>
+          <a class="dropdown-item highlight" routerLink="/catalogo">-Ofertas! Última oportunidad</a>
         </div>
       </div>
     </div>
@@ -68,23 +70,28 @@
 
   <div class="navbar-right">
 
+    <!-- Menú Administrador -->
     <div class="user-dropdown-container desktop-action" *ngIf="isAdmin">
-            <span class="nav-action user-dropdown-toggle" (click)="toggleAdminDropdown($event)" style="color: #dc3545; font-weight: 700;">
-                <span class="material-symbols-outlined" style="font-size: 18px; margin-right: 4px;">admin_panel_settings</span>
-                ADMIN <span class="arrow">▾</span>
-            </span>
+      <span class="nav-action user-dropdown-toggle" (click)="toggleAdminDropdown($event)" style="color: #dc3545; font-weight: 700;">
+        <span class="material-symbols-outlined" style="font-size: 18px; margin-right: 4px;">admin_panel_settings</span>
+        ADMIN <span class="arrow">▾</span>
+      </span>
       <div class="user-dropdown-menu" [class.show]="isAdminDropdownOpen">
-        <a class="user-dropdown-item" routerLink="/admin/productos" (click)="isAdminDropdownOpen = false">Gestión de Productos</a>
-        <a class="user-dropdown-item" routerLink="/admin/pedidos" (click)="isAdminDropdownOpen = false">Gestión de Pedidos</a>
+        <a class="user-dropdown-item" routerLink="/admin-dashboard" (click)="isAdminDropdownOpen = false">📊 Panel de Control</a>
+        <a class="user-dropdown-item" routerLink="/admin/productos" (click)="isAdminDropdownOpen = false">👗 Gestión de Productos</a>
+        <a class="user-dropdown-item" routerLink="/admin/pedidos" (click)="isAdminDropdownOpen = false">📦 Gestión de Pedidos</a>
       </div>
     </div>
 
+    <!-- Menú Usuario Cliente -->
     <div class="user-dropdown-container desktop-action" *ngIf="currentUser">
-            <span class="nav-action user-dropdown-toggle" (click)="toggleUserDropdown($event)">
-                HOLA, {{ currentUser.fullName | uppercase }} <span class="arrow">▾</span>
-            </span>
+      <span class="nav-action user-dropdown-toggle" (click)="toggleUserDropdown($event)">
+        HOLA, {{ currentUser.fullName | uppercase }} <span class="arrow">▾</span>
+      </span>
       <div class="user-dropdown-menu" [class.show]="isUserDropdownOpen">
-        <a class="user-dropdown-item" routerLink="/perfil" (click)="isUserDropdownOpen = false">Perfil</a>
+        <a class="user-dropdown-item" routerLink="/perfil" (click)="isUserDropdownOpen = false">Mi Perfil</a>
+        <a class="user-dropdown-item" routerLink="/perfil/pedidos" (click)="isUserDropdownOpen = false">Mis Pedidos</a>
+        <a class="user-dropdown-item" routerLink="/perfil/lista-deseos" (click)="isUserDropdownOpen = false">Lista de Deseos</a>
         <button class="user-dropdown-item btn-logout-nav" (click)="logout()">Cerrar Sesión</button>
       </div>
     </div>
@@ -116,13 +123,11 @@
       />
     </h4>
     <div class="footer-links-grid">
-      <a class="footer-link" routerLink="/">Guía de Tallas</a>
-      <a class="footer-link" routerLink="/terminos-condiciones"
-      >Términos y Condiciones</a
-      >
+      <a class="footer-link" routerLink="/catalogo">Catálogo Completo</a>
+      <a class="footer-link" routerLink="/terminos-condiciones">Términos y Condiciones</a>
       <a class="footer-link" routerLink="/envios">Info de Envíos</a>
       <a class="footer-link" routerLink="/politica-privacidad">Privacidad</a>
-      <a class="footer-link col-span-2" routerLink="/">Únete al Club</a>
+      <a class="footer-link" routerLink="/como-comprar">Dónde Comprar</a>
     </div>
     <p class="footer-copyright">
       Diseñado con pasión, orgullosamente hecho en Perú. © 2026
@@ -137,13 +142,14 @@
         más.
       </p>
     </div>
-    <form class="newsletter-form">
+    <form class="newsletter-form" (submit)="onSubscribeNewsletter($event)">
       <div class="input-group">
         <label class="input-label">Correo Electrónico</label>
         <input
           class="newsletter-input"
           placeholder="tu@ejemplo.com"
           type="email"
+          required
         />
       </div>
       <button class="newsletter-btn hover-shadow-solid" type="submit">

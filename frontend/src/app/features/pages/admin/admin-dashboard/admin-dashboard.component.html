@@ -7,18 +7,22 @@
     </div>
     
     <nav class="nav-menu">
-      <a href="#" class="nav-item active">DASHBOARD</a>
-      <a href="#" class="nav-item">CATÁLOGO</a>
-      <a href="#" class="nav-item">PEDIDOS</a>
-      <a href="#" class="nav-item">CLIENTES</a>
-      <a href="#" class="nav-item">CONFIGURACIÓN</a>
+      <a routerLink="/admin-dashboard" class="nav-item active">DASHBOARD</a>
+      <a routerLink="/admin/productos" class="nav-item">GESTIÓN PRODUCTOS</a>
+      <a routerLink="/catalogo" class="nav-item">VER TIENDA</a>
+      <a routerLink="/perfil" class="nav-item">MI CUENTA</a>
     </nav>
   </aside>
 
   <div class="main-wrapper">
     
     <main class="content">
-      <h1 class="page-title">RESUMEN GENERAL</h1>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="page-title" style="margin: 0;">PANEL DE CONTROL</h1>
+        <a routerLink="/admin/productos" style="padding: 10px 18px; background: #000; color: #fff; text-decoration: none; font-weight: bold; font-size: 13px;">
+          + NUEVA PRENDA
+        </a>
+      </div>
 
       <div class="kpi-grid">
         <div class="kpi-card" *ngFor="let kpi of kpis; let i = index" [class.highlight]="i === 0">
@@ -28,9 +32,31 @@
       </div>
 
       <section class="data-section">
-        <div class="section-header">
-          <h2>ÚLTIMOS PEDIDOS</h2>
-          <button class="btn-primary">VER TODOS</button>
+        <div class="section-header" style="flex-wrap: wrap; gap: 12px;">
+          <h2>GESTIÓN DE PEDIDOS</h2>
+          <div style="display: flex; gap: 8px;">
+            <button 
+              (click)="filtrarPorEstado('TODOS')" 
+              [style.background]="vistaActual === 'TODOS' ? '#111' : '#f0f0f0'"
+              [style.color]="vistaActual === 'TODOS' ? '#fff' : '#111'"
+              style="padding: 6px 14px; border: 1px solid #ccc; font-size: 12px; font-weight: bold; cursor: pointer;">
+              TODOS ({{ recentOrders.length }})
+            </button>
+            <button 
+              (click)="filtrarPorEstado('PENDIENTE')" 
+              [style.background]="vistaActual === 'PENDIENTE' ? '#111' : '#f0f0f0'"
+              [style.color]="vistaActual === 'PENDIENTE' ? '#fff' : '#111'"
+              style="padding: 6px 14px; border: 1px solid #ccc; font-size: 12px; font-weight: bold; cursor: pointer;">
+              PENDIENTES
+            </button>
+            <button 
+              (click)="filtrarPorEstado('ENVIADO')" 
+              [style.background]="vistaActual === 'ENVIADO' ? '#111' : '#f0f0f0'"
+              [style.color]="vistaActual === 'ENVIADO' ? '#fff' : '#111'"
+              style="padding: 6px 14px; border: 1px solid #ccc; font-size: 12px; font-weight: bold; cursor: pointer;">
+              ENVIADOS
+            </button>
+          </div>
         </div>
         
         <div class="table-container">
@@ -39,22 +65,55 @@
               <tr>
                 <th>ORDEN</th>
                 <th>CLIENTE</th>
+                <th>PRENDA</th>
                 <th>ESTADO</th>
                 <th>TOTAL</th>
-                <th>ACCIÓN</th>
+                <th style="text-align: right;">CAMBIAR ESTADO / ACCIONES</th>
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let order of recentOrders">
-                <td><strong>{{ order.id }}</strong></td>
-                <td>{{ order.customer }}</td>
+              <tr *ngFor="let order of pedidosFiltrados">
+                <td><strong>#{{ order.id }}</strong></td>
                 <td>
-                  <span class="badge" [ngClass]="order.status.toLowerCase()">
-                    {{ order.status }}
+                  <div>{{ order.clienteNombre }}</div>
+                  <small style="color: #888;">{{ order.clienteEmail }}</small>
+                </td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <img [src]="order.producto?.imagenUrl || '/img/img1.webp'" style="width: 36px; height: 36px; object-fit: cover; border-radius: 4px;" alt="p">
+                    <div>
+                      <div>{{ order.producto?.nombre }}</div>
+                      <small style="color: #666;">Cant: {{ order.cantidad }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="order.estado.toLowerCase()">
+                    {{ order.estado }}
                   </span>
                 </td>
-                <td>{{ order.total }}</td>
-                <td><button class="btn-text">EDITAR ➔</button></td>
+                <td><strong>S/ {{ order.total | number:'1.2-2' }}</strong></td>
+                <td style="text-align: right;">
+                  <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
+                    <select 
+                      [value]="order.estado" 
+                      (change)="cambiarEstado(order, $any($event.target).value)"
+                      style="padding: 4px 8px; font-size: 12px; font-weight: bold; border: 1px solid #ccc; cursor: pointer;">
+                      <option value="PENDIENTE">PENDIENTE</option>
+                      <option value="ENVIADO">ENVIADO</option>
+                      <option value="ENTREGADO">ENTREGADO</option>
+                      <option value="CANCELADO">CANCELADO</option>
+                    </select>
+                    <button (click)="eliminarPedido(order.id)" style="padding: 4px 8px; background: none; border: 1px solid #ff4d4f; color: #ff4d4f; font-size: 12px; border-radius: 3px; cursor: pointer;">
+                      ✕
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="pedidosFiltrados.length === 0">
+                <td colspan="6" style="padding: 3rem; text-align: center; color: #888;">
+                  No hay pedidos registrados en este estado.
+                </td>
               </tr>
             </tbody>
           </table>

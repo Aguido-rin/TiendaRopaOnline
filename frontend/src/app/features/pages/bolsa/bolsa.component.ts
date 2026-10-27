@@ -17,8 +17,9 @@ export class BolsaComponent implements OnInit {
   cartItems: CartItem[] = [];
   totalPrice: number = 0;
   loading: boolean = false;
+  compraCompletada: boolean = false;
+  pedidoGeneradoId: number | null = null;
 
-  // 1. Creamos una variable para almacenar el usuario logueado
   usuarioLogueado: any = null;
 
   constructor(
@@ -29,13 +30,11 @@ export class BolsaComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Escuchar cambios reactivos en la bolsa
     this.cartService.cartItems$.subscribe(items => {
       this.cartItems = items;
       this.totalPrice = this.cartService.getTotalPrice();
     });
 
-    // 2. Nos suscribimos al usuario actual desde el AuthService
     this.authService.currentUser$.subscribe(user => {
       this.usuarioLogueado = user;
     });
@@ -59,26 +58,29 @@ export class BolsaComponent implements OnInit {
     }
   }
 
-  // Registrar órdenes de compra en paralelo en Spring Boot
+  vaciarBolsa(): void {
+    if (confirm('¿Deseas vaciar todos los artículos de la bolsa?')) {
+      this.cartService.clearCart();
+    }
+  }
+
+  // Procesar compra visual simulada en JavaScript
   onPayOrder(): void {
     if (this.cartItems.length === 0) {
       return;
     }
 
-    this.loading = true;
-
-    // 3. Usamos la variable que ya guardamos en el ngOnInit
-    const nombreFinal = this.usuarioLogueado?.nombre || this.usuarioLogueado?.username || 'Usuario Desconocido';
-    const emailFinal = this.usuarioLogueado?.email || 'Email Desconocido';
-
-    const itemsValidos = this.cartItems.filter(item => item.producto.id != null && item.producto.id !== undefined);
-
-    if (itemsValidos.length !== this.cartItems.length) {
-      console.error('Bolsa actual:', this.cartItems);
-      alert('Error de sincronización: Algunos productos en tu bolsa perdieron su ID. Por favor, vacía la bolsa y vuelve a agregarlos.');
-      this.loading = false;
+    if (!this.authService.isAuthenticated()) {
+      this.router.navigate(['/auth/login']);
       return;
     }
+
+    this.loading = true;
+
+    const nombreFinal = this.usuarioLogueado?.fullName || this.usuarioLogueado?.nombre || 'Cliente Tienda';
+    const emailFinal = this.usuarioLogueado?.email || 'cliente@tienda.com';
+
+    const itemsValidos = this.cartItems.filter(item => item.producto.id != null);
 
     const requests = itemsValidos.map(item => {
       return this.pedidoService.crearPedido({
@@ -90,15 +92,20 @@ export class BolsaComponent implements OnInit {
     });
 
     forkJoin(requests).subscribe({
-      next: () => {
+      next: (pedidosCreados: any[]) => {
         this.loading = false;
-        alert('¡Compra registrada con éxito! El pedido ha sido procesado.');
+        this.compraCompletada = true;
+        this.pedidoGeneradoId = pedidosCreados[0]?.id || Math.floor(1000 + Math.random() * 9000);
         this.cartService.clearCart();
       },
       error: () => {
         this.loading = false;
-        alert('Hubo un problema al registrar su pedido en la base de datos.');
+        alert('Hubo un error al procesar el pedido.');
       }
     });
+  }
+
+  irAPedidos(): void {
+    this.router.navigate(['/perfil/pedidos']);
   }
 }

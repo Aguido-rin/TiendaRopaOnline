@@ -20,7 +20,7 @@
         <div class="category-grid">
 
             <!-- Category 1 -->
-            <a class="category-card" routerLink="/">
+            <a class="category-card" routerLink="/catalogo">
                 <img alt="Lo Nuevo" class="category-img"
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI5d2dRcdkw1yWYwJ4UMh8QMJ4yxbpgx91fq9LDlJPUxifzBLhMmdH7C6uqfNTrhxbbYpOJNxYUqx-4egmTj6WjeW45OM8lfnQhSxGsFonP5LTWtX4w410MzXD2o0a7XqQ70xu9tUezq-TDC29vQvuZIk-Jqwt1wb9IwYm6syom0izoLZWGTUdJ6-LJjVv97umqQmm53wjQeFFEXi59QHWmxk4ggfRcicIjNdYqgZRVyxKGvoBn0A4CMY-3ohcJL8c-vUV5CwLoOA4">
                 <div class="category-badge">
@@ -33,7 +33,7 @@
             </a>
 
             <!-- Category 2 -->
-            <a class="category-card" routerLink="/catalogo">
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Casacas' }">
                 <img alt="Casacas" class="category-img" src="/img/img1.webp">
                 <div class="category-footer">
                     <h3 class="category-title">CASACAS</h3>
@@ -42,7 +42,7 @@
             </a>
 
             <!-- Category 3 -->
-            <a class="category-card" routerLink="/catalogo">
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Faldas' }">
                 <img alt="Faldas" class="category-img" src="/img/img2.webp">
                 <div class="category-footer">
                     <h3 class="category-title">FALDAS</h3>
@@ -51,7 +51,7 @@
             </a>
 
             <!-- Category 4 -->
-            <a class="category-card" routerLink="/catalogo">
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Polos' }">
                 <img alt="Polos" class="category-img" src="/img/img3.webp">
                 <div class="category-footer">
                     <h3 class="category-title">POLOS</h3>
@@ -60,7 +60,7 @@
             </a>
 
             <!-- Category 5 -->
-            <a class="category-card" routerLink="/catalogo">
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Corsets' }">
                 <img alt="Corsets" class="category-img" src="/img/img4.webp">
                 <div class="category-footer">
                     <h3 class="category-title">CORSETS</h3>
