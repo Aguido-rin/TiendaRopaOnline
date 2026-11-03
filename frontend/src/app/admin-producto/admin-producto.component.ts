@@ -19,7 +19,8 @@ export class AdminProductoComponent implements OnInit {
     precio: 0,
     stock: 0,
     imagenUrl: '',
-    categoria: ''
+    categoria: 'Polos',
+    genero: 'Hombre'
   };
 
   archivoSeleccionado: File | null = null;
@@ -115,6 +116,7 @@ export class AdminProductoComponent implements OnInit {
       formData.append('precio', this.nuevoProducto.precio.toString());
       formData.append('stock', this.nuevoProducto.stock.toString());
       formData.append('categoria', this.nuevoProducto.categoria || 'General');
+      formData.append('genero', this.nuevoProducto.genero || 'Hombre');
 
       if (this.archivoSeleccionado) {
         formData.append('imagen', this.archivoSeleccionado);
@@ -137,7 +139,7 @@ export class AdminProductoComponent implements OnInit {
   }
 
   restaurarCatalogoOriginal(): void {
-    if (confirm('¿Restablecer el catálogo completo a los 8 productos originales de muestra?')) {
+    if (confirm('¿Restablecer el catálogo completo a los productos oficiales de muestra?')) {
       this.productoService.restaurarCatalogo().subscribe(() => {
         this.mensaje = 'Catálogo restablecido correctamente.';
         this.cargarProductos();
@@ -146,7 +148,7 @@ export class AdminProductoComponent implements OnInit {
   }
 
   limpiarFormulario(): void {
-    this.nuevoProducto = { nombre: '', descripcion: '', precio: 0, stock: 0, imagenUrl: '', categoria: '' };
+    this.nuevoProducto = { nombre: '', descripcion: '', precio: 0, stock: 0, imagenUrl: '', categoria: 'Polos', genero: 'Hombre' };
     this.archivoSeleccionado = null;
     this.imagenPreview = null;
   }

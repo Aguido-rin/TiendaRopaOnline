@@ -19,9 +19,24 @@ export class CatalogoComponent implements OnInit {
   loading: boolean = true;
   errorMessage: string = '';
 
-  // Filtros interactivos en JS
-  categoriasDisponibles: string[] = ['Todas', 'Casacas', 'Faldas', 'Polos', 'Corsets'];
+  // Filtros de Categorías correspondientes solicitados
+  categoriasDisponibles: string[] = [
+    'Todas',
+    'Polos',
+    'Jeans',
+    'Chaquetas',
+    'Casacas',
+    'Chompas',
+    'Shorts',
+    'Pantalones',
+    'Faldas'
+  ];
   categoriaSeleccionada: string = 'Todas';
+
+  // Filtro por Género / Colección
+  generosDisponibles: string[] = ['Todos', 'Hombre', 'Mujer', 'Unisex'];
+  generoSeleccionado: string = 'Todos';
+
   criterioOrden: string = 'relevancia';
   terminoBusqueda: string = '';
   
@@ -43,7 +58,18 @@ export class CatalogoComponent implements OnInit {
         const cat = params['categoria'];
         const match = this.categoriasDisponibles.find(c => c.toLowerCase() === cat.toLowerCase());
         this.categoriaSeleccionada = match || 'Todas';
+      } else {
+        this.categoriaSeleccionada = 'Todas';
       }
+
+      if (params['genero']) {
+        const gen = params['genero'];
+        const match = this.generosDisponibles.find(g => g.toLowerCase() === gen.toLowerCase());
+        this.generoSeleccionado = match || 'Todos';
+      } else {
+        this.generoSeleccionado = 'Todos';
+      }
+
       if (params['q']) {
         this.terminoBusqueda = params['q'];
       }
@@ -66,9 +92,14 @@ export class CatalogoComponent implements OnInit {
     });
   }
 
-  // Filtrado y ordenamiento 100% gestionado en JavaScript en el cliente
+  // Filtrado y ordenamiento interactivo
   seleccionarCategoria(cat: string): void {
     this.categoriaSeleccionada = cat;
+    this.aplicarFiltrosYOrden();
+  }
+
+  seleccionarGenero(gen: string): void {
+    this.generoSeleccionado = gen;
     this.aplicarFiltrosYOrden();
   }
 
@@ -83,6 +114,7 @@ export class CatalogoComponent implements OnInit {
 
   limpiarFiltros(): void {
     this.categoriaSeleccionada = 'Todas';
+    this.generoSeleccionado = 'Todos';
     this.terminoBusqueda = '';
     this.criterioOrden = 'relevancia';
     this.aplicarFiltrosYOrden();
@@ -98,16 +130,25 @@ export class CatalogoComponent implements OnInit {
       );
     }
 
-    // 2. Filtrar por término de búsqueda
+    // 2. Filtrar por Género / Colección
+    if (this.generoSeleccionado !== 'Todos') {
+      resultado = resultado.filter(p => 
+        (p.genero || '').toLowerCase() === this.generoSeleccionado.toLowerCase() ||
+        (p.genero || '').toLowerCase() === 'unisex'
+      );
+    }
+
+    // 3. Filtrar por término de búsqueda
     if (this.terminoBusqueda.trim()) {
       const q = this.terminoBusqueda.trim().toLowerCase();
       resultado = resultado.filter(p => 
         p.nombre.toLowerCase().includes(q) || 
+        (p.categoria && p.categoria.toLowerCase().includes(q)) ||
         (p.descripcion && p.descripcion.toLowerCase().includes(q))
       );
     }
 
-    // 3. Ordenamiento
+    // 4. Criterio de Orden
     if (this.criterioOrden === 'precio-asc') {
       resultado.sort((a, b) => a.precio - b.precio);
     } else if (this.criterioOrden === 'precio-desc') {

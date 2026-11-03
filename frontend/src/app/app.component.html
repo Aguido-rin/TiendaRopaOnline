@@ -43,12 +43,18 @@
 
       <div class="dropdown-wrapper">
         <div class="dropdown-menu">
-          <a class="dropdown-item" routerLink="/catalogo">-LO NUEVO: Otoño-Invierno</a>
-          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Casacas' }">-Casacas</a>
-          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Faldas' }">-Faldas</a>
-          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Polos' }">-Polos</a>
-          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Corsets' }">-Corsets</a>
-          <a class="dropdown-item highlight" routerLink="/catalogo">-Ofertas! Última oportunidad</a>
+          <a class="dropdown-item" routerLink="/catalogo">📂 Todo el Catálogo</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ genero: 'Hombre' }">👔 Sección Hombre</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ genero: 'Mujer' }">👗 Sección Mujer</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Polos' }">👕 Polos</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Jeans' }">👖 Jeanes</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Chaquetas' }">🧥 Chaquetas</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Casacas' }">🧥 Casacas</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Chompas' }">🧶 Chompas</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Shorts' }">🩳 Shorts</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Pantalones' }">👖 Pantalones</a>
+          <a class="dropdown-item" routerLink="/catalogo" [queryParams]="{ categoria: 'Faldas' }">👗 Faldas</a>
+          <a class="dropdown-item highlight" routerLink="/catalogo">🔥 Ofertas y Novedades</a>
         </div>
       </div>
     </div>

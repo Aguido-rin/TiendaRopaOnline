@@ -6,4 +6,5 @@ export interface Producto {
     stock: number;
     imagenUrl?: string;
     categoria?: string;
+    genero?: string; // 'Hombre' | 'Mujer' | 'Unisex'
 }

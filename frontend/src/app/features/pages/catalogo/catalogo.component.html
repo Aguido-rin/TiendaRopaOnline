@@ -1,35 +1,49 @@
 <main class="catalog-main-container" id="catalogo-view">
 
     <!-- Notificación Toast Flotante -->
-    <div *ngIf="toastMensaje" style="position: fixed; bottom: 24px; right: 24px; background: #000; color: #fff; padding: 14px 24px; border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9999; display: flex; align-items: center; gap: 10px; font-weight: 600; border-left: 4px solid #ff007f;">
-        <span class="material-symbols-outlined" style="color: #ff007f; font-size: 20px;">check_circle</span>
+    <div *ngIf="toastMensaje" style="position: fixed; bottom: 24px; right: 24px; background: #111827; color: #fff; padding: 14px 24px; border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9999; display: flex; align-items: center; gap: 10px; font-weight: 600; border-left: 4px solid var(--fuchsia-accent);">
+        <span class="material-symbols-outlined" style="color: var(--fuchsia-accent); font-size: 20px;">check_circle</span>
         <span>{{ toastMensaje }}</span>
     </div>
     
-    <!-- Page Title & Filter Bar -->
+    <!-- Header Section (Title & Filters) -->
     <section class="catalog-header-section">
         <div class="catalog-header-top">
             <div>
                 <h1 class="catalog-title">Catálogo</h1>
-                <p style="margin: 4px 0 0 0; color: #777; font-size: 14px;">Explora las colecciones exclusivas de temporada</p>
+                <p style="margin: 4px 0 0 0; color: #6b7280; font-size: 14px;">Prendas esenciales y de temporada para hombre y mujer</p>
             </div>
-            <span class="catalog-product-count">{{ productos.length }} productos disponibles</span>
+            <span class="catalog-product-count">{{ productos.length }} prendas encontradas</span>
         </div>
 
         <!-- Barra de búsqueda local rápida -->
-        <div style="display: flex; gap: 10px; margin-bottom: 12px; max-width: 500px;">
+        <div style="display: flex; gap: 10px; margin-bottom: 8px; max-width: 540px;">
             <input 
               type="text" 
               [(ngModel)]="terminoBusqueda" 
               (input)="onSearchChange()" 
-              placeholder="Buscar por nombre, tejido o estilo..." 
+              placeholder="Buscar por prenda, jeans, polos, casacas, estilo..." 
               style="flex: 1; padding: 10px 14px; border: 1px solid var(--border-black); background: #fff; font-family: inherit; font-size: 14px;"
             />
             <button 
-              *ngIf="terminoBusqueda || categoriaSeleccionada !== 'Todas'" 
+              *ngIf="terminoBusqueda || categoriaSeleccionada !== 'Todas' || generoSeleccionado !== 'Todos'" 
               (click)="limpiarFiltros()" 
-              style="padding: 10px 14px; background: #f0f0f0; border: 1px solid #ccc; cursor: pointer; font-size: 13px; font-weight: 600;">
+              style="padding: 10px 16px; background: #e5e7eb; border: 1px solid var(--border-black); cursor: pointer; font-size: 13px; font-weight: 700; text-transform: uppercase;">
               Limpiar
+            </button>
+        </div>
+
+        <!-- Filtros por Género / Colección -->
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+            <span class="catalog-filter-label" style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Colección:</span>
+            <button 
+              *ngFor="let gen of generosDisponibles"
+              (click)="seleccionarGenero(gen)"
+              [style.background-color]="generoSeleccionado === gen ? 'var(--brand-black)' : '#fff'"
+              [style.color]="generoSeleccionado === gen ? '#fff' : 'var(--brand-black)'"
+              style="padding: 6px 14px; border: 1px solid var(--border-black); font-size: 12px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.2s;"
+            >
+              {{ gen }}
             </button>
         </div>
         
@@ -40,8 +54,8 @@
                 <button 
                   *ngFor="let cat of categoriasDisponibles" 
                   class="catalog-filter-btn" 
-                  [style.background-color]="categoriaSeleccionada === cat ? '#000' : 'var(--surface)'"
-                  [style.color]="categoriaSeleccionada === cat ? '#fff' : 'var(--on-surface)'"
+                  [style.background-color]="categoriaSeleccionada === cat ? 'var(--brand-black)' : '#fff'"
+                  [style.color]="categoriaSeleccionada === cat ? '#fff' : 'var(--brand-black)'"
                   (click)="seleccionarCategoria(cat)"
                 >
                     {{ cat }}
@@ -54,7 +68,7 @@
                 <select 
                   [(ngModel)]="criterioOrden" 
                   (change)="aplicarFiltrosYOrden()" 
-                  style="padding: 8px 14px; border: 1px solid var(--border-black); background: var(--surface); font-family: inherit; font-size: 13px; font-weight: 600; text-transform: uppercase; cursor: pointer;">
+                  style="padding: 8px 14px; border: 1px solid var(--border-black); background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; text-transform: uppercase; cursor: pointer;">
                     <option value="relevancia">Relevancia</option>
                     <option value="precio-asc">Precio: Menor a Mayor</option>
                     <option value="precio-desc">Precio: Mayor a Menor</option>
@@ -70,16 +84,16 @@
             <p>Cargando catálogo de prendas...</p>
         </div>
 
-        <div class="error-state text-center" *ngIf="errorMessage" style="padding: 48px; color: var(--fuchsia-accent);">
+        <div class="error-state text-center" *ngIf="errorMessage" style="padding: 48px; color: #dc2626;">
             <p>{{ errorMessage }}</p>
         </div>
 
         <!-- Estado vacío -->
         <div *ngIf="!loading && productos.length === 0" style="padding: 60px 20px; text-align: center;">
-            <span class="material-symbols-outlined" style="font-size: 48px; color: #888; margin-bottom: 12px;">search_off</span>
-            <h3 style="margin-bottom: 8px;">No se encontraron prendas con esos criterios</h3>
-            <p style="color: #666; margin-bottom: 20px;">Prueba a seleccionar otra categoría o limpia el buscador.</p>
-            <button (click)="limpiarFiltros()" style="padding: 10px 20px; background: #000; color: #fff; border: none; cursor: pointer; font-weight: bold;">
+            <span class="material-symbols-outlined" style="font-size: 48px; color: #9ca3af; margin-bottom: 12px;">search_off</span>
+            <h3 style="margin-bottom: 8px; font-weight: 800;">No se encontraron prendas con esos criterios</h3>
+            <p style="color: #6b7280; margin-bottom: 20px;">Prueba a seleccionar otra categoría o restablece los filtros.</p>
+            <button (click)="limpiarFiltros()" style="padding: 12px 24px; background: var(--brand-black); color: #fff; border: 1px solid var(--brand-black); cursor: pointer; font-weight: bold; text-transform: uppercase;">
                 Ver Todo el Catálogo
             </button>
         </div>
@@ -96,8 +110,9 @@
                     <img 
                       [alt]="prod.nombre" 
                       class="catalog-product-img" 
-                      [src]="prod.imagenUrl || '/img/img1.webp'"
+                      [src]="prod.imagenUrl || 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop'"
                       onerror="this.src='/img/img1.webp'"
+                      loading="lazy"
                     >
                     <div class="catalog-badges" *ngIf="prod.stock <= 3 && prod.stock > 0">
                         <span class="catalog-badge-primary">ÚLTIMAS {{ prod.stock }} UNID.</span>
@@ -107,16 +122,21 @@
                     </div>
                     <div class="catalog-quick-add-wrapper">
                         <button class="catalog-quick-add-btn" (click)="onAddToCart(prod, $event)">
-                            <span class="material-symbols-outlined">add_shopping_cart</span> AGREGAR A BOLSA
+                            <span class="material-symbols-outlined" style="font-size: 18px;">add_shopping_cart</span> AGREGAR A BOLSA
                         </button>
                     </div>
                 </div>
                 <div class="catalog-product-details">
-                    <div style="font-size: 11px; text-transform: uppercase; color: #888; margin-bottom: 4px; letter-spacing: 0.5px;">
-                        {{ prod.categoria || 'Colección General' }}
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <span style="font-size: 11px; text-transform: uppercase; color: #6b7280; font-weight: 700; letter-spacing: 0.5px;">
+                            {{ prod.categoria || 'Prenda' }}
+                        </span>
+                        <span *ngIf="prod.genero" style="font-size: 10px; text-transform: uppercase; background: #e5e7eb; color: #111827; padding: 2px 6px; font-weight: 700; letter-spacing: 0.5px;">
+                            {{ prod.genero }}
+                        </span>
                     </div>
                     <h3 class="catalog-product-title">{{ prod.nombre }}</h3>
-                    <p class="catalog-product-price">S/. {{ prod.precio | number:'1.2-2' }} PEN</p>
+                    <p class="catalog-product-price bold-primary">S/. {{ prod.precio | number:'1.2-2' }} PEN</p>
                 </div>
             </article>
 

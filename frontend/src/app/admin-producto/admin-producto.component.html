@@ -46,14 +46,26 @@
         <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Stock Disponible *</label>
         <input type="number" name="stock" [(ngModel)]="nuevoProducto.stock" required min="0" style="width: 100%; padding: 0.8rem; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;">
       </div>
-      <div style="flex: 1; min-width: 160px;">
-        <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Categoría</label>
+      <div style="flex: 1; min-width: 140px;">
+        <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Categoría *</label>
         <select name="categoria" [(ngModel)]="nuevoProducto.categoria" style="width: 100%; padding: 0.8rem; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; background: #fff;">
-          <option value="Casacas">Casacas</option>
-          <option value="Faldas">Faldas</option>
           <option value="Polos">Polos</option>
-          <option value="Corsets">Corsets</option>
+          <option value="Jeans">Jeans / Jeanes</option>
+          <option value="Chaquetas">Chaquetas</option>
+          <option value="Casacas">Casacas</option>
+          <option value="Chompas">Chompas</option>
+          <option value="Shorts">Shorts</option>
+          <option value="Pantalones">Pantalones</option>
+          <option value="Faldas">Faldas</option>
           <option value="General">General / Accesorios</option>
+        </select>
+      </div>
+      <div style="flex: 1; min-width: 140px;">
+        <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Colección / Género</label>
+        <select name="genero" [(ngModel)]="nuevoProducto.genero" style="width: 100%; padding: 0.8rem; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; background: #fff;">
+          <option value="Hombre">Hombre</option>
+          <option value="Mujer">Mujer</option>
+          <option value="Unisex">Unisex</option>
         </select>
       </div>
     </div>
@@ -107,7 +119,10 @@
           <img [src]="prod.imagenUrl || '/img/img1.webp'" alt="img" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" onerror="this.src='/img/img1.webp'">
         </td>
         <td style="padding: 1rem; font-weight: bold;">{{ prod.nombre }}</td>
-        <td style="padding: 1rem;"><span style="background: #f0f0f0; padding: 3px 8px; border-radius: 3px; font-size: 12px;">{{ prod.categoria || 'General' }}</span></td>
+        <td style="padding: 1rem;">
+          <span style="background: #e5e7eb; padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: 600;">{{ prod.categoria || 'General' }}</span>
+          <span *ngIf="prod.genero" style="margin-left: 4px; background: #dbeafe; color: #1e3a8a; padding: 3px 6px; border-radius: 3px; font-size: 11px; font-weight: 700;">{{ prod.genero }}</span>
+        </td>
         <td style="padding: 1rem;"><strong>S/ {{ prod.precio | number:'1.2-2' }}</strong></td>
         <td style="padding: 1rem;">
           <span [style.color]="prod.stock === 0 ? '#dc3545' : '#28a745'" style="font-weight: bold;">

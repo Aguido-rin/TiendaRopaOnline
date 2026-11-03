@@ -1,15 +1,15 @@
-// Paleta de Colores (Noir et Rose)
-$color-noir: #0c0c0c;          // Negro profundo para fondos
-$color-noir-surface: #141414;  // Negro intermedio para tarjetas y secciones
-$color-noir-elevation: #1e1e1e;// Gris oscuro para elementos flotantes o hover
-$color-rose: #e5a8a8;          // Rosa principal para botones y acentos
-$color-rose-hover: #d39393;    // Rosa hover para interacciones
-$color-rose-light: #f5dada;    // Rosa suave para etiquetas y textos sutiles
+// Paleta de Colores Genérica y Moderna (Slate & Denim)
+$color-noir: #0f172a;          // Slate oscuro para fondos
+$color-noir-surface: #1e293b;  // Slate medio para tarjetas
+$color-noir-elevation: #334155;// Slate claro para hover
+$color-rose: #2563eb;          // Acento moderno azul denim
+$color-rose-hover: #1d4ed8;    // Azul hover
+$color-rose-light: #dbeafe;    // Azul suave para etiquetas
 $color-white: #ffffff;         // Blanco brillante para textos principales
-$color-text-muted: #8e8e93;    // Gris para textos secundarios y placeholders
-$color-border: #262626;        // Bordes sutiles oscuros
-$color-error: #ff453a;         // Rojo para alertas de error
-$color-success: #30d158;       // Verde para estados exitosos
+$color-text-muted: #94a3b8;    // Gris para textos secundarios y placeholders
+$color-border: #334155;        // Bordes sutiles
+$color-error: #ef4444;         // Rojo para alertas de error
+$color-success: #10b981;       // Verde para estados exitosos
 
 // Fuentes elegantes
 $font-headings: 'Playfair Display', Georgia, serif;

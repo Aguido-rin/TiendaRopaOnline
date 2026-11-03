@@ -1,69 +1,115 @@
 <main class="main-container" id="home-view">
 
+    <!-- Notificación Toast Flotante -->
+    <div *ngIf="toastMensaje" style="position: fixed; bottom: 24px; right: 24px; background: #111827; color: #fff; padding: 14px 24px; border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9999; display: flex; align-items: center; gap: 10px; font-weight: 600; border-left: 4px solid var(--fuchsia-accent);">
+        <span class="material-symbols-outlined" style="color: var(--fuchsia-accent); font-size: 20px;">check_circle</span>
+        <span>{{ toastMensaje }}</span>
+    </div>
+
     <!-- Hero Banner -->
     <section class="hero-wrapper group">
-        <img alt="Hero Banner" class="hero-bg-img"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHl97Bo2XedT7iVu2IyPX1JNoTyRbk3XRbItdv4fIj_r0Z7bih6n_n8eqXTKwFStdP31DywuBTEfyHU87K_X3l0I-4o9R2pRarC8ir98K6vH9--B1EpsM1C1iZsOrtFg7Zye-DcBsAPFPthSeR9_PoIgmdhs5u6B7dPCcoqx_3RfPA31lyVsQkUexBYvilkhvUMtjSK70ygN9K4D5qW8jdhKOqW_fyovBUOuvix01fYakT5wIY5bU1vLBMxvA-PAyIxvi5xJWQzbmm">
+        <img alt="Hero Banner Moda" class="hero-bg-img"
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <h2 class="hero-title">
-                NUEVA TEMPORADA <br><span class="hero-title-accent">// POTENCIA TU ESTILO</span>
+                NUEVA TEMPORADA <br><span class="hero-title-accent">// HOMBRE & MUJER</span>
             </h2>
+            <p style="color: #ffffff; font-size: 18px; max-width: 600px; margin-bottom: 8px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
+                Polos, jeanes, chaquetas, casacas, chompas, pantalones y shorts diseñados para tu día a día.
+            </p>
             <a class="hero-btn" routerLink="/catalogo">
-                VER TODO
+                EXPLORAR COLECCIÓN
             </a>
         </div>
     </section>
 
-    <!-- Category Grid -->
+    <!-- Category Grid: Requested Categories -->
     <section class="category-section">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; border-bottom: 1px solid var(--border-black); padding-bottom: 12px;">
+            <div>
+                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--fuchsia-accent); letter-spacing: 1px;">DESCUBRE POR CATEGORÍA</span>
+                <h3 style="font-family: var(--font-syne); font-size: 32px; font-weight: 800; text-transform: uppercase; margin: 4px 0 0 0;">CATEGORÍAS POPULARES</h3>
+            </div>
+            <a routerLink="/catalogo" style="font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: underline;">Ver Todo</a>
+        </div>
+
         <div class="category-grid">
 
-            <!-- Category 1 -->
-            <a class="category-card" routerLink="/catalogo">
-                <img alt="Lo Nuevo" class="category-img"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI5d2dRcdkw1yWYwJ4UMh8QMJ4yxbpgx91fq9LDlJPUxifzBLhMmdH7C6uqfNTrhxbbYpOJNxYUqx-4egmTj6WjeW45OM8lfnQhSxGsFonP5LTWtX4w410MzXD2o0a7XqQ70xu9tUezq-TDC29vQvuZIk-Jqwt1wb9IwYm6syom0izoLZWGTUdJ6-LJjVv97umqQmm53wjQeFFEXi59QHWmxk4ggfRcicIjNdYqgZRVyxKGvoBn0A4CMY-3ohcJL8c-vUV5CwLoOA4">
+            <!-- Card 1: HOMBRE -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ genero: 'Hombre' }">
+                <img alt="Colección Hombre" class="category-img"
+                    src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800&auto=format&fit=crop">
                 <div class="category-badge">
-                    HOT 🔥
+                    COLECCIÓN HOMBRE
                 </div>
                 <div class="category-footer">
-                    <h3 class="category-title">LO NUEVO</h3>
+                    <h3 class="category-title">HOMBRE</h3>
                     <span class="category-icon material-symbols-outlined">arrow_forward</span>
                 </div>
             </a>
 
-            <!-- Category 2 -->
-            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Casacas' }">
-                <img alt="Casacas" class="category-img" src="/img/img1.webp">
-                <div class="category-footer">
-                    <h3 class="category-title">CASACAS</h3>
-                    <span class="category-icon material-symbols-outlined">arrow_forward</span>
-                </div>
-            </a>
-
-            <!-- Category 3 -->
-            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Faldas' }">
-                <img alt="Faldas" class="category-img" src="/img/img2.webp">
-                <div class="category-footer">
-                    <h3 class="category-title">FALDAS</h3>
-                    <span class="category-icon material-symbols-outlined">arrow_forward</span>
-                </div>
-            </a>
-
-            <!-- Category 4 -->
+            <!-- Card 2: POLOS -->
             <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Polos' }">
-                <img alt="Polos" class="category-img" src="/img/img3.webp">
+                <img alt="Polos" class="category-img"
+                    src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop">
+                <div class="category-badge">
+                    BÁSICOS & PRINTS
+                </div>
                 <div class="category-footer">
                     <h3 class="category-title">POLOS</h3>
                     <span class="category-icon material-symbols-outlined">arrow_forward</span>
                 </div>
             </a>
 
-            <!-- Category 5 -->
-            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Corsets' }">
-                <img alt="Corsets" class="category-img" src="/img/img4.webp">
+            <!-- Card 3: JEANES (JEANS) -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Jeans' }">
+                <img alt="Jeanes Denim" class="category-img"
+                    src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop">
+                <div class="category-badge">
+                    DENIM SLIM & MOM
+                </div>
                 <div class="category-footer">
-                    <h3 class="category-title">CORSETS</h3>
+                    <h3 class="category-title">JEANES</h3>
+                    <span class="category-icon material-symbols-outlined">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 4: CHAQUETAS & CASACAS -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Casacas' }">
+                <img alt="Chaquetas y Casacas" class="category-img"
+                    src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop">
+                <div class="category-badge">
+                    OUTERWEAR
+                </div>
+                <div class="category-footer">
+                    <h3 class="category-title">CHAQUETAS & CASACAS</h3>
+                    <span class="category-icon material-symbols-outlined">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 5: CHOMPAS -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Chompas' }">
+                <img alt="Chompas y Tejidos" class="category-img"
+                    src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800&auto=format&fit=crop">
+                <div class="category-badge">
+                    KNITWEAR & HOODIES
+                </div>
+                <div class="category-footer">
+                    <h3 class="category-title">CHOMPAS</h3>
+                    <span class="category-icon material-symbols-outlined">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 6: PANTALONES & SHORTS -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Pantalones' }">
+                <img alt="Pantalones y Shorts" class="category-img"
+                    src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=800&auto=format&fit=crop">
+                <div class="category-badge">
+                    CHINOS & CARGOS
+                </div>
+                <div class="category-footer">
+                    <h3 class="category-title">PANTALONES & SHORTS</h3>
                     <span class="category-icon material-symbols-outlined">arrow_forward</span>
                 </div>
             </a>
@@ -71,11 +117,66 @@
         </div>
     </section>
 
+    <!-- Featured Products Showcase Section -->
+    <section style="margin-top: 80px;" *ngIf="prendasDestacadas.length > 0">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; border-bottom: 1px solid var(--border-black); padding-bottom: 12px;">
+            <div>
+                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--fuchsia-accent); letter-spacing: 1px;">PRENDAS SELECCIONADAS</span>
+                <h3 style="font-family: var(--font-syne); font-size: 32px; font-weight: 800; text-transform: uppercase; margin: 4px 0 0 0;">TENDENCIAS DE TEMPORADA</h3>
+            </div>
+            <a routerLink="/catalogo" style="font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: underline;">
+                Explorar Catálogo Completo →
+            </a>
+        </div>
+
+        <div class="catalog-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px;">
+            <article 
+              class="catalog-product-card" 
+              *ngFor="let prod of prendasDestacadas"
+              (click)="onViewDetails(prod)"
+              style="cursor: pointer; border: 1px solid var(--border-black); background: #fff; transition: all 0.2s;"
+            >
+                <div class="catalog-img-container" style="position: relative; aspect-ratio: 3/4; overflow: hidden; border-bottom: 1px solid var(--border-black); background: #f3f4f6;">
+                    <img 
+                      [alt]="prod.nombre" 
+                      class="catalog-product-img" 
+                      [src]="prod.imagenUrl || '/img/img1.webp'"
+                      onerror="this.src='/img/img1.webp'"
+                      style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;"
+                      loading="lazy"
+                    >
+                    <div style="position: absolute; top: 12px; left: 12px; display: flex; gap: 4px;">
+                        <span style="background: var(--brand-black); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; text-transform: uppercase;">
+                            {{ prod.categoria }}
+                        </span>
+                    </div>
+                    <div class="catalog-quick-add-wrapper">
+                        <button class="catalog-quick-add-btn" (click)="onAddToCart(prod, $event)">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">add_shopping_cart</span> AGREGAR A BOLSA
+                        </button>
+                    </div>
+                </div>
+                <div class="catalog-product-details" style="padding: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <span style="font-size: 11px; text-transform: uppercase; color: #6b7280; font-weight: 700;">
+                            {{ prod.categoria }}
+                        </span>
+                        <span *ngIf="prod.genero" style="font-size: 10px; text-transform: uppercase; background: #e5e7eb; color: #111827; padding: 2px 6px; font-weight: 700;">
+                            {{ prod.genero }}
+                        </span>
+                    </div>
+                    <h3 class="catalog-product-title" style="font-size: 16px; margin: 4px 0;">{{ prod.nombre }}</h3>
+                    <p class="catalog-product-price bold-primary" style="font-weight: 700; color: var(--brand-black); font-size: 15px;">S/. {{ prod.precio | number:'1.2-2' }} PEN</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <!-- Brand Manifesto -->
     <section class="manifesto-section">
         <h2 class="manifesto-title">
-            "Diseñado con pasión,<br>
-            orgullosamente hecho en <span class="manifesto-accent">Perú</span>"
+            "Prendas de alta calidad pensadas para cada estilo.<br>
+            Hecho con dedicación, <span class="manifesto-accent" style="color: var(--fuchsia-accent);">garantía y comodidad</span>"
         </h2>
         <div class="manifesto-divider"></div>
     </section>

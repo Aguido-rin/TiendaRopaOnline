@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Syne:wght@700;800&display=swap');
 
 :root {
-  --fuchsia-accent: #FF2A6D;
-  --brand-black: #111111;
+  --fuchsia-accent: #2563EB; /* Acento genérico moderno (Denim / Azul Real) */
+  --brand-black: #111827;
   --brand-white: #ffffff;
-  --bg-color: #FBF9F6;
+  --bg-color: #F8F9FA;
 
   --spacing-container-mobile: 20px;
   --spacing-container-desktop: 64px;
@@ -12,23 +12,23 @@
   --spacing-stack-md: 24px;
   --spacing-stack-lg: 48px;
 
-  --shadow-solid: 4px 4px 0px #111111;
-  --shadow-solid-hover: 6px 6px 0px #111111;
+  --shadow-solid: 4px 4px 0px #111827;
+  --shadow-solid-hover: 6px 6px 0px #111827;
 
-  --surface: #FFF0F1;
-  --on-surface: #111111;
-  --on-surface-variant: #666666;
-  --surface-container-low: #FFF0F1;
-  --surface-container-high: #f9f9f9;
+  --surface: #ffffff;
+  --on-surface: #111827;
+  --on-surface-variant: #4b5563;
+  --surface-container-low: #F8F9FA;
+  --surface-container-high: #F3F4F6;
   --surface-container-lowest: #ffffff;
-  --surface-variant: #e6e6e6;
-  --surface-dim: #f3e6e8;
-  --primary: #FF2A6D;
+  --surface-variant: #E5E7EB;
+  --surface-dim: #E2E8F0;
+  --primary: #111827;
   --on-primary: #ffffff;
-  --primary-container: #ffd6e0;
-  --on-primary-container: #111111;
-  --border-black: #111111;
-  --secondary-container: #f0f0f0;
+  --primary-container: #DBEAFE;
+  --on-primary-container: #1E3A8A;
+  --border-black: #111827;
+  --secondary-container: #F3F4F6;
 
   --container-margin-desktop: 64px;
   --container-margin-mobile: 20px;
