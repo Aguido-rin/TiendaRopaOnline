@@ -3,162 +3,156 @@ import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { Producto } from '../models/producto.model';
 
-const STORAGE_KEY = 'tienda_ropa_productos_v4';
+const STORAGE_KEY = 'nova_shop_productos_v6';
 
 const SEED_PRODUCTOS: Producto[] = [
-  // --- CASACAS ---
+  // =========================================================
+  // COLECCIÓN HOMBRE (20 PRENDAS - IMÁGENES EXCLUSIVAS HOMBRE)
+  // =========================================================
+
+  // --- POLOS HOMBRE (3) ---
   {
     id: 1,
-    nombre: 'Casaca Denim Vintage Oversize',
-    descripcion: 'Casaca denim de corte oversize confeccionada en 100% algodón. Acabado lavado con efecto desgastado artesanal para un look urbano.',
-    precio: 189.90,
-    stock: 12,
-    imagenUrl: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Casacas',
+    nombre: 'Polo Clásico Algodón Pima Blanco',
+    descripcion: 'Polo clásico blanco para hombre en 100% algodón pima de textura suave, cuello reforzado y calce regular impecable.',
+    precio: 69.90,
+    stock: 20,
+    imagenUrl: 'https://images.pexels.com/photos/16897354/pexels-photo-16897354.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Polos',
     genero: 'Hombre'
   },
   {
     id: 2,
+    nombre: 'Polo Minimalista Negro Essential',
+    descripcion: 'Polo básico negro de corte regular fit en algodón peinado transpirable, ideal para uso diario y layering urbano.',
+    precio: 75.00,
+    stock: 22,
+    imagenUrl: 'https://images.pexels.com/photos/4791780/pexels-photo-4791780.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Polos',
+    genero: 'Hombre'
+  },
+  {
+    id: 3,
+    nombre: 'Polo Piqué Manga Corta Negro',
+    descripcion: 'Polo camisero en tejido piqué de algodón con cuello estructurado y botones frontales para un estilo casual elegante.',
+    precio: 89.00,
+    stock: 16,
+    imagenUrl: 'https://images.pexels.com/photos/1587009/pexels-photo-1587009.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Polos',
+    genero: 'Hombre'
+  },
+
+  // --- JEANS HOMBRE (3) ---
+  {
+    id: 4,
+    nombre: 'Jeans Slim Fit Denim Azul Clásico',
+    descripcion: 'Jeans de mezclilla azul clásico para hombre con 2% de elastano para máxima movilidad y confort durante todo el día.',
+    precio: 149.00,
+    stock: 16,
+    imagenUrl: 'https://images.pexels.com/photos/2079246/pexels-photo-2079246.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Jeans',
+    genero: 'Hombre'
+  },
+  {
+    id: 5,
+    nombre: 'Jeans Ripped Streetwear Vintage',
+    descripcion: 'Jeans masculinos de corte recto con roturas sutiles y lavado vintage para un estilo urbano desenfadado.',
+    precio: 159.00,
+    stock: 12,
+    imagenUrl: 'https://images.pexels.com/photos/6311652/pexels-photo-6311652.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Jeans',
+    genero: 'Hombre'
+  },
+  {
+    id: 6,
+    nombre: 'Jeans Urban Desgastados Azul',
+    descripcion: 'Denim masculino resistente con efecto desgastado frontal, cinco bolsillos funcionales y calce contemporáneo.',
+    precio: 165.00,
+    stock: 10,
+    imagenUrl: 'https://images.pexels.com/photos/18044733/pexels-photo-18044733.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Jeans',
+    genero: 'Hombre'
+  },
+
+  // --- CHAQUETAS HOMBRE (3) ---
+  {
+    id: 7,
+    nombre: 'Chaqueta Biker de Cuero Urbana',
+    descripcion: 'Chaqueta estilo motera para hombre con solapas clásicas, cierres metálicos reforzados y forro interno satinado.',
+    precio: 249.00,
+    stock: 8,
+    imagenUrl: 'https://images.pexels.com/photos/20114653/pexels-photo-20114653.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Chaquetas',
+    genero: 'Hombre'
+  },
+  {
+    id: 8,
+    nombre: 'Chaqueta Cuero Nocturna Slim',
+    descripcion: 'Chaqueta de cuero negra de silueta entallada para hombre con bolsillos con cierre y cuello mandarín.',
+    precio: 259.00,
+    stock: 7,
+    imagenUrl: 'https://images.pexels.com/photos/19349880/pexels-photo-19349880.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Chaquetas',
+    genero: 'Hombre'
+  },
+  {
+    id: 9,
+    nombre: 'Chaqueta Blazer Formal Estructurada',
+    descripcion: 'Blazer masculino versátil semi-formal con corte contemporáneo y solapas finas, ideal para oficina o eventos.',
+    precio: 219.00,
+    stock: 9,
+    imagenUrl: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800&auto=format&fit=crop',
+    categoria: 'Chaquetas',
+    genero: 'Hombre'
+  },
+
+  // --- CASACAS HOMBRE (3) ---
+  {
+    id: 10,
+    nombre: 'Casaca Denim Vintage Oversize',
+    descripcion: 'Casaca denim para hombre confeccionada en 100% algodón con lavado artesanal y botones metálicos frontales.',
+    precio: 189.90,
+    stock: 12,
+    imagenUrl: 'https://images.pexels.com/photos/2657223/pexels-photo-2657223.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Casacas',
+    genero: 'Hombre'
+  },
+  {
+    id: 11,
+    nombre: 'Casaca Denim Studio Clásica',
+    descripcion: 'Casaca jean de corte regular con costuras en contraste, doble bolsillo en pecho y acabado suave.',
+    precio: 195.00,
+    stock: 11,
+    imagenUrl: 'https://images.pexels.com/photos/6764516/pexels-photo-6764516.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Casacas',
+    genero: 'Hombre'
+  },
+  {
+    id: 12,
     nombre: 'Casaca Bomber Cropped Tech',
-    descripcion: 'Casaca bomber en tejido impermeable satinado con bolsillos utilitarios y cremallera frontal reforzada.',
+    descripcion: 'Casaca bomber masculina en tejido impermeable satinado con bolsillos utilitarios y cremallera reforzada.',
     precio: 199.00,
     stock: 8,
     imagenUrl: 'https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop',
     categoria: 'Casacas',
     genero: 'Hombre'
   },
-  {
-    id: 3,
-    nombre: 'Casaca Puffer Acolchada Térmica',
-    descripcion: 'Casaca puffer acolchada de alta retención térmica con cuello alto y cierre hermético para invierno.',
-    precio: 229.00,
-    stock: 6,
-    imagenUrl: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Casacas',
-    genero: 'Unisex'
-  },
 
-  // --- POLOS ---
-  {
-    id: 4,
-    nombre: 'Polo Heavyweight Graphic Boxy',
-    descripcion: 'Polo de corte boxy fit de alto gramaje con estampado serigráfico contemporáneo al frente y espalda.',
-    precio: 79.00,
-    stock: 25,
-    imagenUrl: '/img/img3.webp',
-    categoria: 'Polos',
-    genero: 'Hombre'
-  },
-  {
-    id: 5,
-    nombre: 'Polo Regular Fit Algodón Pima Blanco',
-    descripcion: 'Polo clásico blanco en 100% algodón pima de textura suave, cuello acanalado reforzado y calce impecable.',
-    precio: 69.90,
-    stock: 20,
-    imagenUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Polos',
-    genero: 'Hombre'
-  },
-  {
-    id: 6,
-    nombre: 'Polo Negro Streetwear Minimal',
-    descripcion: 'Polo básico negro de corte regular fit en algodón peinado transpirable, ideal para el día a día.',
-    precio: 75.00,
-    stock: 18,
-    imagenUrl: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Polos',
-    genero: 'Mujer'
-  },
-  {
-    id: 7,
-    nombre: 'Polo Oversize Acid Wash Gris',
-    descripcion: 'Polo desgastado con lavado ácido vintage en gris carbón, tacto ultra suave y caída relajada.',
-    precio: 85.00,
-    stock: 15,
-    imagenUrl: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Polos',
-    genero: 'Unisex'
-  },
-  {
-    id: 8,
-    nombre: 'Polo Casual Soft Fit Mujer',
-    descripcion: 'Polo femenino de algodón de tacto sedoso con corte regular estilizado y cuello redondo.',
-    precio: 65.00,
-    stock: 15,
-    imagenUrl: 'https://images.unsplash.com/photo-1503342394128-c104d54dba01?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Polos',
-    genero: 'Mujer'
-  },
-
-  // --- JEANS (JEANES) ---
-  {
-    id: 9,
-    nombre: 'Jeans Slim Fit Denim Azul Clásico',
-    descripcion: 'Jeans de mezclilla de corte slim fit con 2% de elastano para máxima movilidad y confort en cualquier ocasión.',
-    precio: 149.00,
-    stock: 16,
-    imagenUrl: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Jeans',
-    genero: 'Hombre'
-  },
-  {
-    id: 10,
-    nombre: 'Jeans Straight Leg Ripped Vintage',
-    descripcion: 'Jeans de pierna recta con roturas sutiles y lavado claro vintage para un estilo desenfadado.',
-    precio: 159.00,
-    stock: 10,
-    imagenUrl: 'https://images.unsplash.com/photo-1604176354204-9268737828e4?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Jeans',
-    genero: 'Hombre'
-  },
-  {
-    id: 11,
-    nombre: 'Jeans Mom Fit Tiro Alto',
-    descripcion: 'Jeans de tiro alto con pierna cónica holgada y bolsillos funcionales en denim resistente.',
-    precio: 145.00,
-    stock: 12,
-    imagenUrl: 'https://images.unsplash.com/photo-1582552938357-32b906df40cb?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Jeans',
-    genero: 'Mujer'
-  },
-
-  // --- CHAQUETAS ---
-  {
-    id: 12,
-    nombre: 'Chaqueta Biker de Cuero Básico',
-    descripcion: 'Chaqueta estilo biker motera con solapas clásicas, cierres asimétricos metálicos y forro satinado.',
-    precio: 249.00,
-    stock: 7,
-    imagenUrl: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Chaquetas',
-    genero: 'Hombre'
-  },
+  // --- CHOMPAS HOMBRE (3) ---
   {
     id: 13,
-    nombre: 'Chaqueta Blazer Formal Estructurada',
-    descripcion: 'Blazer versátil semi-formal con corte contemporáneo y solapas finas, ideal para oficina o eventos.',
-    precio: 219.00,
-    stock: 8,
-    imagenUrl: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Chaquetas',
+    nombre: 'Chompa Half-Zip Cable Knit Azul',
+    descripcion: 'Chompa tejida de trenzas gruesas con cierre metálico al cuello y detalle en cuero para máximo abrigo.',
+    precio: 159.00,
+    stock: 9,
+    imagenUrl: '/uploads/1784149850564_2033287909702_2.jpg',
+    categoria: 'Chompas',
     genero: 'Hombre'
   },
   {
     id: 14,
-    nombre: 'Chaqueta Parka Cortavientos Urban',
-    descripcion: 'Chaqueta técnica ligera e impermeable con capucha regulable y bolsillos termosellados.',
-    precio: 179.00,
-    stock: 9,
-    imagenUrl: 'https://images.unsplash.com/photo-1548883354-7622d03aca27?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Chaquetas',
-    genero: 'Unisex'
-  },
-
-  // --- CHOMPAS ---
-  {
-    id: 15,
     nombre: 'Chompa Tejida Cuello Redondo Beige',
-    descripcion: 'Chompa de tejido punto fino con acabado acanalado en puños y pretina, abrigadora y suave al tacto.',
+    descripcion: 'Chompa masculina de tejido punto fino con acabado acanalado en puños y pretina, cálida y suave al tacto.',
     precio: 139.00,
     stock: 11,
     imagenUrl: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800&auto=format&fit=crop',
@@ -166,95 +160,263 @@ const SEED_PRODUCTOS: Producto[] = [
     genero: 'Hombre'
   },
   {
-    id: 16,
-    nombre: 'Chompa Cardigan de Punto Grueso',
-    descripcion: 'Cardigan de lana de punto trenzado con botones frontales imitación carey y bolsillos laterales.',
-    precio: 169.00,
-    stock: 8,
-    imagenUrl: 'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?q=80&w=800&auto=format&fit=crop',
+    id: 15,
+    nombre: 'Polerón Hoodie Streetwear Negro',
+    descripcion: 'Hoodie para hombre en felpa perchada gruesa con capucha doble, bolsillo canguro frontal y caída relajada.',
+    precio: 129.00,
+    stock: 14,
+    imagenUrl: 'https://images.pexels.com/photos/20516886/pexels-photo-20516886.jpeg?auto=compress&cs=tinysrgb&w=800',
     categoria: 'Chompas',
+    genero: 'Hombre'
+  },
+
+  // --- SHORTS HOMBRE (2) ---
+  {
+    id: 16,
+    nombre: 'Shorts Chino Casual Neutral',
+    descripcion: 'Bermuda masculina tipo chino en gabardina suave de algodón color arena, cómoda y fresca para el verano.',
+    precio: 95.00,
+    stock: 15,
+    imagenUrl: 'https://images.pexels.com/photos/33065361/pexels-photo-33065361.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Shorts',
     genero: 'Hombre'
   },
   {
     id: 17,
-    nombre: 'Polerón Hoodie Streetwear Oversize',
-    descripcion: 'Chompa con capucha en felpa perchada gruesa con bolsillo canguro frontal y cordón al tono.',
-    precio: 129.00,
-    stock: 14,
-    imagenUrl: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Chompas',
-    genero: 'Unisex'
-  },
-
-  // --- SHORTS ---
-  {
-    id: 18,
-    nombre: 'Shorts Denim Clásicos Raw Hem',
-    descripcion: 'Bermuda vaquera con lavado vintage, 5 bolsillos funcionales y dobladillo deshilachado moderno.',
+    nombre: 'Shorts Denim Urban Verano',
+    descripcion: 'Bermuda vaquera para hombre con lavado medio, cinco bolsillos funcionales y bastilla moderna.',
     precio: 89.90,
     stock: 13,
-    imagenUrl: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=800&auto=format&fit=crop',
+    imagenUrl: 'https://images.pexels.com/photos/33054122/pexels-photo-33054122.jpeg?auto=compress&cs=tinysrgb&w=800',
     categoria: 'Shorts',
+    genero: 'Hombre'
+  },
+
+  // --- PANTALONES HOMBRE (3) ---
+  {
+    id: 18,
+    nombre: 'Pantalón Gabardina Camel Relaxed',
+    descripcion: 'Pantalón masculino de gabardina color camel con trabillas reforzadas, bolsillos diagonales y calce cómodo.',
+    precio: 135.00,
+    stock: 12,
+    imagenUrl: '/uploads/1784150821563_download.webp',
+    categoria: 'Pantalones',
     genero: 'Hombre'
   },
   {
     id: 19,
-    nombre: 'Shorts Bermuda Chino de Algodón',
-    descripcion: 'Shorts tipo bermuda chino en gabardina de algodón, fresco, cómodo y versátil para el verano.',
-    precio: 95.00,
-    stock: 15,
-    imagenUrl: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Shorts',
+    nombre: 'Pantalón Cargo Beige Streetwear',
+    descripcion: 'Pantalón cargo para hombre de corte amplio con bolsillos laterales utilitarios en tono beige versátil.',
+    precio: 149.00,
+    stock: 11,
+    imagenUrl: 'https://images.pexels.com/photos/28043689/pexels-photo-28043689.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Pantalones',
     genero: 'Hombre'
   },
   {
     id: 20,
-    nombre: 'Shorts de Lino Ligero Veraniego',
-    descripcion: 'Short de tela mezcla lino con cordón elástico en cintura, máxima frescura para el calor.',
-    precio: 85.00,
+    nombre: 'Pantalón Cargo Táctico Urbano',
+    descripcion: 'Pantalón cargo masculino de alta resistencia con múltiples compartimentos y ajuste moderno al tobillo.',
+    precio: 155.00,
     stock: 10,
-    imagenUrl: 'https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Shorts',
-    genero: 'Unisex'
-  },
-
-  // --- PANTALONES ---
-  {
-    id: 21,
-    nombre: 'Pantalón Chino Slim Fit Khaki',
-    descripcion: 'Pantalón chino confeccionado en sarga de algodón elástico, corte entallado y elegante para diario.',
-    precio: 139.00,
-    stock: 14,
-    imagenUrl: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=800&auto=format&fit=crop',
+    imagenUrl: 'https://images.pexels.com/photos/18239063/pexels-photo-18239063.jpeg?auto=compress&cs=tinysrgb&w=800',
     categoria: 'Pantalones',
     genero: 'Hombre'
+  },
+
+  // =========================================================
+  // COLECCIÓN MUJER (20 PRENDAS - IMÁGENES EXCLUSIVAS MUJER)
+  // =========================================================
+
+  // --- POLOS MUJER (3) ---
+  {
+    id: 21,
+    nombre: 'Polo Ringer Contraste Blanco/Negro',
+    descripcion: 'Polo femenino de corte entallado con ribete negro en cuello y mangas, confección suave en algodón elástico.',
+    precio: 79.00,
+    stock: 20,
+    imagenUrl: '/img/img3.webp',
+    categoria: 'Polos',
+    genero: 'Mujer'
   },
   {
     id: 22,
-    nombre: 'Pantalón Cargo Táctico Multi-Bolsillos',
-    descripcion: 'Pantalón cargo de alta resistencia con 6 bolsillos utilitarios y ajuste elástico en tobillos.',
-    precio: 149.00,
-    stock: 11,
-    imagenUrl: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Pantalones',
-    genero: 'Hombre'
+    nombre: 'Top Corset Brocado Noir',
+    descripcion: 'Top femenino estructurado estilo corset en jacquard negro floral con lazo frontal y cierre posterior.',
+    precio: 115.00,
+    stock: 9,
+    imagenUrl: '/img/img4.webp',
+    categoria: 'Polos',
+    genero: 'Mujer'
   },
   {
     id: 23,
-    nombre: 'Pantalón Sastrero Plisado Moderno',
-    descripcion: 'Pantalón formal relajado con pinzas delanteras y tejido de caída limpia contemporánea.',
-    precio: 159.00,
-    stock: 8,
-    imagenUrl: 'https://images.unsplash.com/photo-1551803091-e20673f15770?q=80&w=800&auto=format&fit=crop',
-    categoria: 'Pantalones',
-    genero: 'Hombre'
+    nombre: 'Polo Blanco Essential Mujer',
+    descripcion: 'Polo blanco básico de algodón suave con silueta relajada y cuello redondo clásico para cualquier look.',
+    precio: 65.00,
+    stock: 18,
+    imagenUrl: 'https://images.pexels.com/photos/20227572/pexels-photo-20227572.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Polos',
+    genero: 'Mujer'
   },
 
-  // --- FALDAS ---
+  // --- JEANS MUJER (3) ---
   {
     id: 24,
-    nombre: 'Falda Plisada Asimétrica Grunge',
-    descripcion: 'Falda de tablas con detalles de hebillas metálicas y corte moderno de alta resistencia.',
+    nombre: 'Jeans Mom Fit Tiro Alto',
+    descripcion: 'Jeans femeninos de tiro alto con pierna recta holgada en lavado azul claro y denim 100% algodón.',
+    precio: 145.00,
+    stock: 14,
+    imagenUrl: 'https://images.pexels.com/photos/40591905/pexels-photo-40591905.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Jeans',
+    genero: 'Mujer'
+  },
+  {
+    id: 25,
+    nombre: 'Jeans Wide Leg Vintage Light Wash',
+    descripcion: 'Jeans de pierna ancha y caída fluida con lavado vintage claro, ideales para combinar con tops cortos.',
+    precio: 159.00,
+    stock: 13,
+    imagenUrl: 'https://images.pexels.com/photos/4920675/pexels-photo-4920675.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Jeans',
+    genero: 'Mujer'
+  },
+  {
+    id: 26,
+    nombre: 'Jeans Straight Editorial Azul',
+    descripcion: 'Jeans para mujer de corte recto estilizado en mezclilla azul medio con cintura definida.',
+    precio: 155.00,
+    stock: 11,
+    imagenUrl: 'https://images.pexels.com/photos/13344607/pexels-photo-13344607.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Jeans',
+    genero: 'Mujer'
+  },
+
+  // --- CHAQUETAS MUJER (2) ---
+  {
+    id: 27,
+    nombre: 'Chaqueta Blazer Beige Oversize',
+    descripcion: 'Blazer femenino sastrero de corte relajado en tono arena con hombreras suaves y forro interno.',
+    precio: 229.00,
+    stock: 8,
+    imagenUrl: 'https://images.pexels.com/photos/9753303/pexels-photo-9753303.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Chaquetas',
+    genero: 'Mujer'
+  },
+  {
+    id: 28,
+    nombre: 'Chaqueta Sastrera Cropped Studio',
+    descripcion: 'Chaqueta femenina estructurada con solapa clásica y textura premium para outfits urbanos o formales.',
+    precio: 215.00,
+    stock: 7,
+    imagenUrl: 'https://images.pexels.com/photos/11145266/pexels-photo-11145266.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Chaquetas',
+    genero: 'Mujer'
+  },
+
+  // --- CASACAS MUJER (2) ---
+  {
+    id: 29,
+    nombre: 'Casaca Denim Azul Clásico Mujer',
+    descripcion: 'Casaca jean femenina con costuras marcadas, bolsillos frontales con solapa y lavado azul medio.',
+    precio: 185.00,
+    stock: 10,
+    imagenUrl: 'https://images.pexels.com/photos/2245035/pexels-photo-2245035.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Casacas',
+    genero: 'Mujer'
+  },
+  {
+    id: 30,
+    nombre: 'Casaca Cuero Negra Biker Mujer',
+    descripcion: 'Casaca motera femenina en eco-cuero suave negro con cierres metálicos y corte entallado.',
+    precio: 245.00,
+    stock: 6,
+    imagenUrl: 'https://images.pexels.com/photos/36484175/pexels-photo-36484175.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Casacas',
+    genero: 'Mujer'
+  },
+
+  // --- CHOMPAS MUJER (3) ---
+  {
+    id: 31,
+    nombre: 'Chompa Hoodie Fucsia Cyber',
+    descripcion: 'Polerón con capucha para mujer en tono fucsia vibrante, felpa abrigadora de alto gramaje y corte oversize.',
+    precio: 139.00,
+    stock: 13,
+    imagenUrl: '/img/screen.webp',
+    categoria: 'Chompas',
+    genero: 'Mujer'
+  },
+  {
+    id: 32,
+    nombre: 'Chompa Hoodie Oversize Café',
+    descripcion: 'Sudadera con capucha femenina en tono tierra con interior afelpado y caída holgada súper cómoda.',
+    precio: 135.00,
+    stock: 12,
+    imagenUrl: 'https://images.pexels.com/photos/16782255/pexels-photo-16782255.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Chompas',
+    genero: 'Mujer'
+  },
+  {
+    id: 33,
+    nombre: 'Chompa Cardigan Punto Suave',
+    descripcion: 'Cardigan femenino de tejido suave con botones frontales y textura cálida ideal para media estación.',
+    precio: 149.00,
+    stock: 10,
+    imagenUrl: 'https://images.pexels.com/photos/19515598/pexels-photo-19515598.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Chompas',
+    genero: 'Mujer'
+  },
+
+  // --- SHORTS MUJER (2) ---
+  {
+    id: 34,
+    nombre: 'Shorts Denim High-Waist Summer',
+    descripcion: 'Short de mezclilla tiro alto para mujer con lavado celeste veraniego y bastilla deshilachada.',
+    precio: 89.00,
+    stock: 16,
+    imagenUrl: 'https://images.pexels.com/photos/15125593/pexels-photo-15125593.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Shorts',
+    genero: 'Mujer'
+  },
+  {
+    id: 35,
+    nombre: 'Shorts Denim Desgastados Verano',
+    descripcion: 'Short jean femenino en lavado claro con bolsillos funcionales y calce cómodo para días soleados.',
+    precio: 85.00,
+    stock: 14,
+    imagenUrl: 'https://images.pexels.com/photos/15335039/pexels-photo-15335039.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Shorts',
+    genero: 'Mujer'
+  },
+
+  // --- PANTALONES MUJER (2) ---
+  {
+    id: 36,
+    nombre: 'Pantalón Sastrero Blanco Editorial',
+    descripcion: 'Pantalón de vestir femenino tiro alto con pinzas frontales, pierna recta amplia y caída elegante.',
+    precio: 165.00,
+    stock: 9,
+    imagenUrl: 'https://images.pexels.com/photos/20791484/pexels-photo-20791484.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Pantalones',
+    genero: 'Mujer'
+  },
+  {
+    id: 37,
+    nombre: 'Pantalón Efecto Cuero Tiro Alto',
+    descripcion: 'Pantalón contemporáneo para mujer en eco-cuero satinado de tiro alto y forro suave interior.',
+    precio: 175.00,
+    stock: 7,
+    imagenUrl: 'https://images.pexels.com/photos/20150935/pexels-photo-20150935.jpeg?auto=compress&cs=tinysrgb&w=800',
+    categoria: 'Pantalones',
+    genero: 'Mujer'
+  },
+
+  // --- FALDAS MUJER (3) ---
+  {
+    id: 38,
+    nombre: 'Falda Lentejuelas Party Silver',
+    descripcion: 'Mini falda de lentejuelas plateadas con forro suave interior, ideal para salidas nocturnas y fiestas.',
     precio: 129.50,
     stock: 8,
     imagenUrl: '/img/img2.webp',
@@ -262,12 +424,22 @@ const SEED_PRODUCTOS: Producto[] = [
     genero: 'Mujer'
   },
   {
-    id: 25,
+    id: 39,
     nombre: 'Falda Midi Satinada Esmeralda',
-    descripcion: 'Falda midi con caída fluida en tejido sedoso con elástico suave a la cintura.',
+    descripcion: 'Falda midi con caída fluida en tejido satinado con cintura elástica invisible y movimiento natural.',
     precio: 119.00,
     stock: 10,
     imagenUrl: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?q=80&w=800&auto=format&fit=crop',
+    categoria: 'Faldas',
+    genero: 'Mujer'
+  },
+  {
+    id: 40,
+    nombre: 'Falda Denim Urbana Tiro Alto',
+    descripcion: 'Falda vaquera femenina de tiro alto con bolsillos clásicos y costuras en contraste para looks casuales.',
+    precio: 109.00,
+    stock: 12,
+    imagenUrl: 'https://images.pexels.com/photos/5181697/pexels-photo-5181697.jpeg?auto=compress&cs=tinysrgb&w=800',
     categoria: 'Faldas',
     genero: 'Mujer'
   }
@@ -288,10 +460,9 @@ export class ProductoService {
     if (data) {
       try {
         const parsed = JSON.parse(data);
-        if (Array.isArray(parsed) && parsed.length >= 20) {
+        if (Array.isArray(parsed) && parsed.length > 0) {
           this.productos = parsed;
         } else {
-          // Migrar o actualizar con el nuevo catálogo completo
           this.productos = [...SEED_PRODUCTOS];
           this.guardarEnStorage();
         }
@@ -329,7 +500,7 @@ export class ProductoService {
     const nuevo: Producto = {
       ...producto,
       id: nuevoId,
-      imagenUrl: producto.imagenUrl || 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop'
+      imagenUrl: producto.imagenUrl || '/img/img1.webp'
     };
     this.productos.unshift(nuevo);
     this.guardarEnStorage();
@@ -343,6 +514,7 @@ export class ProductoService {
     const stock = parseInt(formData.get('stock') as string || '1', 10);
     const categoria = formData.get('categoria') as string || 'General';
     const genero = formData.get('genero') as string || 'Hombre';
+    const imagenUrlDirecta = formData.get('imagenUrl') as string || '';
     const archivo = formData.get('imagen') as File;
 
     return new Observable<Producto>(observer => {
@@ -371,7 +543,7 @@ export class ProductoService {
             stock,
             categoria,
             genero,
-            imagenUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop'
+            imagenUrl: imagenUrlDirecta || '/img/img1.webp'
           }).subscribe(prod => {
             observer.next(prod);
             observer.complete();
@@ -386,7 +558,7 @@ export class ProductoService {
           stock,
           categoria,
           genero,
-          imagenUrl: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop'
+          imagenUrl: imagenUrlDirecta || '/img/img1.webp'
         }).subscribe(prod => {
           observer.next(prod);
           observer.complete();

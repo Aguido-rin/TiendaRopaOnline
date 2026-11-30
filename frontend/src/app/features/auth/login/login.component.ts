@@ -35,8 +35,8 @@ export class LoginComponent {
   // Acceso directo a cuentas de prueba
   loginAs(tipo: 'ADMIN' | 'CLIENTE'): void {
     const creds = tipo === 'ADMIN'
-      ? { email: 'admin@tienda.com', password: 'admin' }
-      : { email: 'cliente@tienda.com', password: 'cliente' };
+      ? { email: 'admin@novashop.pe', password: 'admin' }
+      : { email: 'cliente@novashop.pe', password: 'cliente' };
     this.loginForm.patchValue(creds);
     this.onSubmit();
   }

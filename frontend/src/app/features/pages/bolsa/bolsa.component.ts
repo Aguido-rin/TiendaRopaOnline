@@ -77,8 +77,8 @@ export class BolsaComponent implements OnInit {
 
     this.loading = true;
 
-    const nombreFinal = this.usuarioLogueado?.fullName || this.usuarioLogueado?.nombre || 'Cliente Tienda';
-    const emailFinal = this.usuarioLogueado?.email || 'cliente@tienda.com';
+    const nombreFinal = this.usuarioLogueado?.fullName || this.usuarioLogueado?.nombre || 'Cliente Nova Shop';
+    const emailFinal = this.usuarioLogueado?.email || 'cliente@novashop.pe';
 
     const itemsValidos = this.cartItems.filter(item => item.producto.id != null);
 

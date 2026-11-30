@@ -28,8 +28,8 @@ const SEED_PEDIDOS: PedidoCompleto[] = [
     clienteNombre: 'María López',
     clienteEmail: 'maria.lopez@example.com',
     producto: {
-      id: 2,
-      nombre: 'Falda Plisada Asimétrica Grunge',
+      id: 38,
+      nombre: 'Falda Lentejuelas Party Silver',
       precio: 129.50,
       imagenUrl: '/img/img2.webp'
     },
@@ -43,10 +43,10 @@ const SEED_PEDIDOS: PedidoCompleto[] = [
     clienteNombre: 'Carlos Ruiz',
     clienteEmail: 'carlos.ruiz@example.com',
     producto: {
-      id: 1,
+      id: 10,
       nombre: 'Casaca Denim Vintage Oversize',
       precio: 189.90,
-      imagenUrl: '/img/img1.webp'
+      imagenUrl: 'https://images.pexels.com/photos/2657223/pexels-photo-2657223.jpeg?auto=compress&cs=tinysrgb&w=800'
     },
     cantidad: 2,
     total: 379.80,
@@ -56,10 +56,10 @@ const SEED_PEDIDOS: PedidoCompleto[] = [
   {
     id: 1047,
     clienteNombre: 'Ana Soto',
-    clienteEmail: 'cliente@tienda.com',
+    clienteEmail: 'cliente@novashop.pe',
     producto: {
-      id: 3,
-      nombre: 'Polo Heavyweight Graphic Boxy',
+      id: 21,
+      nombre: 'Polo Ringer Contraste Blanco/Negro',
       precio: 79.00,
       imagenUrl: '/img/img3.webp'
     },
@@ -113,7 +113,7 @@ export class PedidoService {
         const nuevoPedido: PedidoCompleto = {
           id: nuevoId,
           clienteNombre: pedido.clienteNombre || 'Cliente Invitado',
-          clienteEmail: pedido.clienteEmail || 'cliente@tienda.com',
+          clienteEmail: pedido.clienteEmail || 'cliente@novashop.pe',
           producto: {
             id: pedido.productoId,
             nombre: producto?.nombre || 'Prenda Seleccionada',

@@ -29,7 +29,7 @@ export class ProfileService {
     // Perfil inicial por defecto
     const defaultUser: User = {
       id: Date.now(),
-      fullName: fullName === 'Admin' ? 'Administrador Tienda' : (fullName || 'Usuario Cliente'),
+      fullName: fullName === 'Admin' ? 'Administrador Nova Shop' : (fullName || 'Cliente Nova Shop'),
       email: email,
       phoneNumber: '+51 987 654 321',
       role: {
@@ -69,12 +69,12 @@ export class ProfileService {
       }),
       wishlistJson: JSON.stringify([
         {
-          id: 1,
+          id: 10,
           nombre: 'Casaca Denim Vintage Oversize',
-          descripcion: 'Casaca denim de corte oversize en algodón peruano.',
+          descripcion: 'Casaca denim para hombre confeccionada en 100% algodón con lavado artesanal.',
           precio: 189.90,
           stock: 12,
-          imagenUrl: '/img/img1.webp',
+          imagenUrl: 'https://images.pexels.com/photos/2657223/pexels-photo-2657223.jpeg?auto=compress&cs=tinysrgb&w=800',
           categoria: 'Casacas'
         }
       ])
@@ -85,7 +85,7 @@ export class ProfileService {
   }
 
   actualizarPerfil(id: number, datosActualizados: any): Observable<User> {
-    const email = datosActualizados.email || datosActualizados.correo || 'cliente@tienda.com';
+    const email = datosActualizados.email || datosActualizados.correo || 'cliente@novashop.pe';
     const key = `${PROFILE_KEY_PREFIX}${email.toLowerCase()}`;
 
     let usuarioActual: User = {

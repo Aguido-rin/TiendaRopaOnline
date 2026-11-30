@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" width="320" height="72" role="img" aria-label="Nova Shop">
+  <!-- Geometric Nova Star Accent -->
+  <g transform="translate(8, 12)">
+    <rect x="0" y="0" width="48" height="48" fill="#111111" />
+    <path d="M24 6 L28.5 19.5 L42 24 L28.5 28.5 L24 42 L19.5 28.5 L6 24 L19.5 19.5 Z" fill="#FF2A6D" />
+    <circle cx="24" cy="24" r="4" fill="#FFFFFF" />
+  </g>
+  <!-- NOVA SHOP Wordmark -->
+  <text x="72" y="38" font-family="'Syne', 'Arial Black', sans-serif" font-size="28" font-weight="800" letter-spacing="1" fill="#111111">NOVA SHOP</text>
+  <text x="74" y="57" font-family="'Inter', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4.2" fill="#FF2A6D">URBAN &amp; CONTEMPORARY WEAR</text>
+</svg>

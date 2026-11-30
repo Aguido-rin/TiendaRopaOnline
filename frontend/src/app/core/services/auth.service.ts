@@ -21,7 +21,7 @@ export class AuthService {
   // Simulación de inicio de sesión gestionado con JS y localStorage
   login(credentials: { email: string; password?: string }): Observable<any> {
     const email = (credentials.email || '').trim().toLowerCase();
-    const isAdmin = email.includes('admin') || email === 'admin@tienda.com';
+    const isAdmin = email.includes('admin') || email === 'admin@novashop.pe' || email === 'admin@tienda.com';
 
     let registeredUsers: any[] = [];
     try {
@@ -34,7 +34,7 @@ export class AuthService {
 
     const namePart = email.split('@')[0];
     const defaultName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
-    const fullName = found?.fullName || (isAdmin ? 'Administrador Tienda' : defaultName);
+    const fullName = found?.fullName || (isAdmin ? 'Administrador Nova Shop' : defaultName);
 
     const user: User = {
       id: found?.id || (isAdmin ? 1 : 2),
@@ -97,9 +97,9 @@ export class AuthService {
   // Inicio rápido para pruebas de pantallas
   quickLogin(tipo: 'ADMIN' | 'CLIENTE'): void {
     if (tipo === 'ADMIN') {
-      this.login({ email: 'admin@tienda.com', password: 'admin' }).subscribe();
+      this.login({ email: 'admin@novashop.pe', password: 'admin' }).subscribe();
     } else {
-      this.login({ email: 'cliente@tienda.com', password: 'cliente' }).subscribe();
+      this.login({ email: 'cliente@novashop.pe', password: 'cliente' }).subscribe();
     }
   }
 
@@ -145,8 +145,8 @@ export class AuthService {
       const isAdmin = token.includes('admin');
       const fallbackUser: User = {
         id: isAdmin ? 1 : 2,
-        email: isAdmin ? 'admin@tienda.com' : 'cliente@tienda.com',
-        fullName: isAdmin ? 'Administrador Tienda' : 'Cliente Registrado',
+        email: isAdmin ? 'admin@novashop.pe' : 'cliente@novashop.pe',
+        fullName: isAdmin ? 'Administrador Nova Shop' : 'Cliente Nova Shop',
         role: { name: isAdmin ? 'ADMIN' : 'CLIENTE' }
       };
       this.currentUserSubject.next(fallbackUser);

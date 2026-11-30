@@ -78,12 +78,12 @@
   align-items: center;
 }
 .nav-logo-img {
-  height: 64px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }
 @media (min-width: 768px) {
-  .nav-logo-img { height: 96px; }
+  .nav-logo-img { height: 50px; }
 }
 .nav-logo-text {
   font-family: 'Syne', sans-serif;
@@ -149,7 +149,7 @@
   .navbar-mobile-center { display: none; }
 }
 .navbar-mobile-center img {
-  height: 64px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }
@@ -274,11 +274,11 @@
   align-items: center;
 }
 .footer-logo img {
-  height: 48px;
+  height: 44px;
   width: auto;
   object-fit: contain;
 }
-@media (min-width: 768px) { .footer-logo img { height: 64px; } }
+@media (min-width: 768px) { .footer-logo img { height: 54px; } }
 
 .footer-links-grid {
   display: grid;

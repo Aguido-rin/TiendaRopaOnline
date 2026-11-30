@@ -75,7 +75,7 @@ export class AppComponent implements OnInit {
 
   onSubscribeNewsletter(event: Event): void {
     event.preventDefault();
-    alert('¡Gracias por suscribirte al club! Te enviaremos novedades pronto.');
+    alert('¡Gracias por suscribirte al club de Nova Shop! Te enviaremos novedades pronto.');
   }
 
   ngOnInit(): void {

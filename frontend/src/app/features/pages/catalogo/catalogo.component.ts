@@ -34,12 +34,16 @@ export class CatalogoComponent implements OnInit {
   categoriaSeleccionada: string = 'Todas';
 
   // Filtro por Género / Colección
-  generosDisponibles: string[] = ['Todos', 'Hombre', 'Mujer', 'Unisex'];
+  generosDisponibles: string[] = ['Todos', 'Hombre', 'Mujer'];
   generoSeleccionado: string = 'Todos';
 
   criterioOrden: string = 'relevancia';
   terminoBusqueda: string = '';
-  
+
+  // Modal de vista rápida de prenda
+  productoSeleccionado: Producto | null = null;
+  modalCantidad: number = 1;
+
   // Notificación flotante rápida de agregado
   toastMensaje: string | null = null;
   private toastTimeout: any;
@@ -125,14 +129,14 @@ export class CatalogoComponent implements OnInit {
 
     // 1. Filtrar por Categoría
     if (this.categoriaSeleccionada !== 'Todas') {
-      resultado = resultado.filter(p => 
+      resultado = resultado.filter(p =>
         (p.categoria || '').toLowerCase() === this.categoriaSeleccionada.toLowerCase()
       );
     }
 
     // 2. Filtrar por Género / Colección
     if (this.generoSeleccionado !== 'Todos') {
-      resultado = resultado.filter(p => 
+      resultado = resultado.filter(p =>
         (p.genero || '').toLowerCase() === this.generoSeleccionado.toLowerCase() ||
         (p.genero || '').toLowerCase() === 'unisex'
       );
@@ -141,9 +145,10 @@ export class CatalogoComponent implements OnInit {
     // 3. Filtrar por término de búsqueda
     if (this.terminoBusqueda.trim()) {
       const q = this.terminoBusqueda.trim().toLowerCase();
-      resultado = resultado.filter(p => 
-        p.nombre.toLowerCase().includes(q) || 
+      resultado = resultado.filter(p =>
+        p.nombre.toLowerCase().includes(q) ||
         (p.categoria && p.categoria.toLowerCase().includes(q)) ||
+        (p.genero && p.genero.toLowerCase().includes(q)) ||
         (p.descripcion && p.descripcion.toLowerCase().includes(q))
       );
     }
@@ -167,10 +172,25 @@ export class CatalogoComponent implements OnInit {
     this.mostrarToast(`¡${producto.nombre} agregado a tu bolsa!`);
   }
 
-  // Visualizar detalles: agregamos y llevamos a la bolsa
   onViewDetails(producto: Producto): void {
-    this.cartService.addToCart(producto, 1);
-    this.router.navigate(['/bolsa']);
+    this.productoSeleccionado = producto;
+    this.modalCantidad = 1;
+  }
+
+  cerrarModal(): void {
+    this.productoSeleccionado = null;
+  }
+
+  agregarDesdeModal(irABolsa: boolean = false): void {
+    if (!this.productoSeleccionado) return;
+    this.cartService.addToCart(this.productoSeleccionado, this.modalCantidad);
+    const nombre = this.productoSeleccionado.nombre;
+    this.cerrarModal();
+    if (irABolsa) {
+      this.router.navigate(['/bolsa']);
+    } else {
+      this.mostrarToast(`¡${nombre} agregado a tu bolsa!`);
+    }
   }
 
   private mostrarToast(mensaje: string): void {

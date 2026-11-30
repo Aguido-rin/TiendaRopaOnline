@@ -28,8 +28,16 @@
     <a class="nav-link" routerLink="/como-comprar">DÓNDE COMPRAR</a>
 
     <div class="nav-logo-group">
-      <a routerLink="/" style="display: flex; align-items: center">
-        <span style="margin-left: 4px; font-size: 20px">▾</span>
+      <a routerLink="/" style="display: flex; align-items: center; gap: 6px;">
+        <img
+          src="/img/logo-nova-shop.svg"
+          alt="Nova Shop"
+          class="nav-logo-img"
+          onerror="
+            this.outerHTML = '<span class=\'nav-logo-text\'>NOVA SHOP</span>'
+          "
+        />
+        <span style="margin-left: 2px; font-size: 20px">▾</span>
       </a>
 
       <div class="dropdown-wrapper">
@@ -56,10 +64,10 @@
   <div class="navbar-mobile-center">
     <a routerLink="/">
       <img
-        src="/img/logoTIENDADEROPA.webp"
-        alt="Tienda de Ropa Online"
+        src="/img/logo-nova-shop.svg"
+        alt="Nova Shop"
         onerror="
-          this.outerHTML = '<span class=\'nav-logo-text\'>TIENDA ONLINE</span>'
+          this.outerHTML = '<span class=\'nav-logo-text\'>NOVA SHOP</span>'
         "
       />
     </a>
@@ -111,11 +119,11 @@
   <div class="footer-left">
     <h4 class="footer-logo">
       <img
-        src="/img/logoTIENDADEROPA.webp"
-        alt="Tienda de Ropa Online"
+        src="/img/logo-nova-shop.svg"
+        alt="Nova Shop"
         onerror="
           this.outerHTML =
-            '<span style=\'font-family: Syne, sans-serif; font-size: 24px; font-weight: 700; color: #111111; text-transform: uppercase;\'>TIENDA ONLINE</span>'
+            '<span style=\'font-family: Syne, sans-serif; font-size: 24px; font-weight: 700; color: #111111; text-transform: uppercase;\'>NOVA SHOP</span>'
         "
       />
     </h4>
@@ -127,7 +135,7 @@
       <a class="footer-link" routerLink="/como-comprar">Dónde Comprar</a>
     </div>
     <p class="footer-copyright">
-      Diseñado con pasión, orgullosamente hecho en Perú. © 2026
+      Nova Shop — Diseñado con pasión, orgullosamente hecho en Perú. © 2026
     </p>
   </div>
 

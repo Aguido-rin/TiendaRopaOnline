@@ -8,15 +8,15 @@
 
     <!-- Hero Banner -->
     <section class="hero-wrapper group">
-        <img alt="Hero Banner Moda" class="hero-bg-img"
+        <img alt="Nova Shop Nueva Temporada" class="hero-bg-img"
             src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <h2 class="hero-title">
-                NUEVA TEMPORADA <br>
+                NOVA SHOP <br><span class="hero-title-accent">NUEVA TEMPORADA</span>
             </h2>
-            <p style="color: #ffffff; font-size: 18px; max-width: 600px; margin-bottom: 8px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
-                Polos, jeanes, chaquetas, casacas, chompas, pantalones y shorts diseñados para tu día a día.
+            <p style="color: #ffffff; font-size: 18px; max-width: 640px; margin-bottom: 8px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
+                Polos, jeanes, chaquetas, casacas, chompas, pantalones, shorts y faldas para hombre y mujer.
             </p>
             <a class="hero-btn" routerLink="/catalogo">
                 EXPLORAR COLECCIÓN
@@ -24,24 +24,24 @@
         </div>
     </section>
 
-    <!-- Category Grid: Requested Categories -->
+    <!-- Category Grid: Colecciones y Etiquetas (imágenes exclusivas no repetidas) -->
     <section class="category-section">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; border-bottom: 1px solid var(--border-black); padding-bottom: 12px;">
             <div>
-                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--fuchsia-accent); letter-spacing: 1px;">DESCUBRE POR CATEGORÍA</span>
-                <h3 style="font-family: var(--font-syne); font-size: 32px; font-weight: 800; text-transform: uppercase; margin: 4px 0 0 0;">CATEGORÍAS POPULARES</h3>
+                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--fuchsia-accent); letter-spacing: 1px;">NOVA SHOP · DESCUBRE POR ETIQUETA</span>
+                <h3 style="font-family: var(--font-syne); font-size: 32px; font-weight: 800; text-transform: uppercase; margin: 4px 0 0 0;">COLECCIONES Y CATEGORÍAS</h3>
             </div>
-            <a routerLink="/catalogo" style="font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: underline;">Ver Todo</a>
+            <a routerLink="/catalogo" style="font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: underline;">Ver Todo (40)</a>
         </div>
 
         <div class="category-grid">
 
             <!-- Card 1: HOMBRE -->
             <a class="category-card" routerLink="/catalogo" [queryParams]="{ genero: 'Hombre' }">
-                <img alt="Colección Hombre" class="category-img"
-                    src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop">
+                <img alt="Colección Hombre Nova Shop" class="category-img"
+                    src="https://images.pexels.com/photos/19597787/pexels-photo-19597787.jpeg?auto=compress&cs=tinysrgb&w=800">
                 <div class="category-badge">
-                    COLECCIÓN HOMBRE
+                    20 PRENDAS HOMBRE
                 </div>
                 <div class="category-footer">
                     <h3 class="category-title">HOMBRE</h3>
@@ -49,10 +49,23 @@
                 </div>
             </a>
 
-            <!-- Card 2: POLOS -->
+            <!-- Card 2: MUJER -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ genero: 'Mujer' }">
+                <img alt="Colección Mujer Nova Shop" class="category-img"
+                    src="https://images.pexels.com/photos/10255397/pexels-photo-10255397.jpeg?auto=compress&cs=tinysrgb&w=800">
+                <div class="category-badge">
+                    20 PRENDAS MUJER
+                </div>
+                <div class="category-footer">
+                    <h3 class="category-title">MUJER</h3>
+                    <span class="category-icon material-symbols-outlined">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 3: POLOS -->
             <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Polos' }">
-                <img alt="Polos" class="category-img"
-                    src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop">
+                <img alt="Polos Nova Shop" class="category-img"
+                    src="https://images.pexels.com/photos/31995223/pexels-photo-31995223.jpeg?auto=compress&cs=tinysrgb&w=800">
                 <div class="category-badge">
                     BÁSICOS & PRINTS
                 </div>
@@ -62,12 +75,12 @@
                 </div>
             </a>
 
-            <!-- Card 3: JEANES (JEANS) -->
+            <!-- Card 4: JEANES (JEANS) -->
             <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Jeans' }">
-                <img alt="Jeanes Denim" class="category-img"
-                    src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop">
+                <img alt="Jeanes Denim Nova Shop" class="category-img"
+                    src="https://images.pexels.com/photos/4109759/pexels-photo-4109759.jpeg?auto=compress&cs=tinysrgb&w=800">
                 <div class="category-badge">
-                    DENIM SLIM & MOM
+                    DENIM SLIM & WIDE
                 </div>
                 <div class="category-footer">
                     <h3 class="category-title">JEANES</h3>
@@ -75,23 +88,36 @@
                 </div>
             </a>
 
-            <!-- Card 4: CHAQUETAS & CASACAS -->
-            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Casacas' }">
-                <img alt="Chaquetas y Casacas" class="category-img"
-                    src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop">
+            <!-- Card 5: CHAQUETAS -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Chaquetas' }">
+                <img alt="Chaquetas Nova Shop" class="category-img"
+                    src="/img/img1.webp">
                 <div class="category-badge">
-                    OUTERWEAR
+                    BIKERS & BLAZERS
                 </div>
                 <div class="category-footer">
-                    <h3 class="category-title">CHAQUETAS & CASACAS</h3>
+                    <h3 class="category-title">CHAQUETAS</h3>
                     <span class="category-icon material-symbols-outlined">arrow_forward</span>
                 </div>
             </a>
 
-            <!-- Card 5: CHOMPAS -->
+            <!-- Card 6: CASACAS -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Casacas' }">
+                <img alt="Casacas Nova Shop" class="category-img"
+                    src="https://images.pexels.com/photos/13936640/pexels-photo-13936640.jpeg?auto=compress&cs=tinysrgb&w=800">
+                <div class="category-badge">
+                    DENIM & TECH
+                </div>
+                <div class="category-footer">
+                    <h3 class="category-title">CASACAS</h3>
+                    <span class="category-icon material-symbols-outlined">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 7: CHOMPAS -->
             <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Chompas' }">
-                <img alt="Chompas y Tejidos" class="category-img"
-                    src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800&auto=format&fit=crop">
+                <img alt="Chompas y Tejidos Nova Shop" class="category-img"
+                    src="https://images.pexels.com/photos/9899497/pexels-photo-9899497.jpeg?auto=compress&cs=tinysrgb&w=800">
                 <div class="category-badge">
                     KNITWEAR & HOODIES
                 </div>
@@ -101,15 +127,28 @@
                 </div>
             </a>
 
-            <!-- Card 6: PANTALONES & SHORTS -->
+            <!-- Card 8: PANTALONES & SHORTS -->
             <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Pantalones' }">
-                <img alt="Pantalones y Shorts" class="category-img"
-                    src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=800&auto=format&fit=crop">
+                <img alt="Pantalones y Shorts Nova Shop" class="category-img"
+                    src="https://images.pexels.com/photos/9477029/pexels-photo-9477029.jpeg?auto=compress&cs=tinysrgb&w=800">
                 <div class="category-badge">
-                    CHINOS & CARGOS
+                    CHINOS, CARGOS & SHORTS
                 </div>
                 <div class="category-footer">
                     <h3 class="category-title">PANTALONES & SHORTS</h3>
+                    <span class="category-icon material-symbols-outlined">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 9: FALDAS -->
+            <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Faldas' }">
+                <img alt="Faldas Nova Shop" class="category-img"
+                    src="https://images.pexels.com/photos/18985160/pexels-photo-18985160.jpeg?auto=compress&cs=tinysrgb&w=800">
+                <div class="category-badge">
+                    PARTY, SATÍN & DENIM
+                </div>
+                <div class="category-footer">
+                    <h3 class="category-title">FALDAS</h3>
                     <span class="category-icon material-symbols-outlined">arrow_forward</span>
                 </div>
             </a>
@@ -121,7 +160,7 @@
     <section style="margin-top: 80px;" *ngIf="prendasDestacadas.length > 0">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; border-bottom: 1px solid var(--border-black); padding-bottom: 12px;">
             <div>
-                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--fuchsia-accent); letter-spacing: 1px;">PRENDAS SELECCIONADAS</span>
+                <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--fuchsia-accent); letter-spacing: 1px;">NOVA SHOP · PRENDAS SELECCIONADAS</span>
                 <h3 style="font-family: var(--font-syne); font-size: 32px; font-weight: 800; text-transform: uppercase; margin: 4px 0 0 0;">TENDENCIAS DE TEMPORADA</h3>
             </div>
             <a routerLink="/catalogo" style="font-size: 13px; font-weight: 700; text-transform: uppercase; text-decoration: underline;">
@@ -145,11 +184,12 @@
                       style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;"
                       loading="lazy"
                     >
-                    <div style="position: absolute; top: 12px; left: 12px; display: flex; gap: 4px;">
+                    <div style="position: absolute; top: 12px; left: 12px; display: flex; gap: 4px; z-index: 10;">
                         <span style="background: var(--brand-black); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; text-transform: uppercase;">
                             {{ prod.categoria }}
                         </span>
                     </div>
+
                     <div class="catalog-quick-add-wrapper">
                         <button class="catalog-quick-add-btn" (click)="onAddToCart(prod, $event)">
                             <span class="material-symbols-outlined" style="font-size: 18px;">add_shopping_cart</span> AGREGAR A BOLSA
@@ -175,10 +215,68 @@
     <!-- Brand Manifesto -->
     <section class="manifesto-section">
         <h2 class="manifesto-title">
-            "Prendas de alta calidad pensadas para cada estilo.<br>
+            "Prendas de alta calidad en Nova Shop pensadas para cada estilo.<br>
             Hecho con dedicación, <span class="manifesto-accent" style="color: var(--fuchsia-accent);">garantía y comodidad</span>"
         </h2>
         <div class="manifesto-divider"></div>
     </section>
+
+    <!-- Modal Detalle de Prenda -->
+    <div class="product-modal-overlay" *ngIf="productoSeleccionado" (click)="cerrarModal()">
+        <div class="product-modal-card" (click)="$event.stopPropagation()">
+            <button type="button" class="product-modal-close" (click)="cerrarModal()" aria-label="Cerrar">✕</button>
+
+            <div class="product-modal-grid">
+                <div class="product-modal-gallery">
+                    <div class="product-modal-main-img-wrap">
+                        <img
+                          [src]="productoSeleccionado.imagenUrl || '/img/img1.webp'"
+                          [alt]="productoSeleccionado.nombre"
+                          onerror="this.src='/img/img1.webp'"
+                          class="product-modal-main-img"
+                        />
+                    </div>
+                </div>
+
+                <div class="product-modal-info">
+                    <div class="product-modal-tags">
+                        <span class="tag-brand">NOVA SHOP</span>
+                        <span class="tag-cat" *ngIf="productoSeleccionado.categoria">{{ productoSeleccionado.categoria }}</span>
+                        <span class="tag-gen" *ngIf="productoSeleccionado.genero">{{ productoSeleccionado.genero }}</span>
+                    </div>
+
+                    <h2 class="product-modal-title">{{ productoSeleccionado.nombre }}</h2>
+                    <p class="product-modal-price">S/. {{ productoSeleccionado.precio | number:'1.2-2' }} PEN</p>
+                    <p class="product-modal-desc">{{ productoSeleccionado.descripcion }}</p>
+
+                    <p class="product-modal-stock">
+                        Disponibilidad:
+                        <strong [style.color]="productoSeleccionado.stock > 0 ? '#16a34a' : '#dc2626'">
+                            {{ productoSeleccionado.stock > 0 ? productoSeleccionado.stock + ' unidades en stock' : 'Agotado' }}
+                        </strong>
+                    </p>
+
+                    <div class="product-modal-qty" *ngIf="productoSeleccionado.stock > 0">
+                        <span>Cantidad:</span>
+                        <div class="qty-box">
+                            <button type="button" (click)="modalCantidad = modalCantidad > 1 ? modalCantidad - 1 : 1">-</button>
+                            <span>{{ modalCantidad }}</span>
+                            <button type="button" (click)="modalCantidad = modalCantidad < productoSeleccionado.stock ? modalCantidad + 1 : modalCantidad">+</button>
+                        </div>
+                    </div>
+
+                    <div class="product-modal-actions" *ngIf="productoSeleccionado.stock > 0">
+                        <button type="button" class="btn-modal-add" (click)="agregarDesdeModal(false)">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">add_shopping_cart</span>
+                            AGREGAR A BOLSA
+                        </button>
+                        <button type="button" class="btn-modal-buy" (click)="agregarDesdeModal(true)">
+                            COMPRAR AHORA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </main>

@@ -10,8 +10,8 @@
     <section class="catalog-header-section">
         <div class="catalog-header-top">
             <div>
-                <h1 class="catalog-title">Catálogo</h1>
-                <p style="margin: 4px 0 0 0; color: #6b7280; font-size: 14px;">Prendas esenciales y de temporada para hombre y mujer</p>
+                <h1 class="catalog-title">Catálogo Nova Shop</h1>
+                <p style="margin: 4px 0 0 0; color: #6b7280; font-size: 14px;">Prendas esenciales y de temporada de Nova Shop para hombre y mujer</p>
             </div>
             <span class="catalog-product-count">{{ productos.length }} prendas encontradas</span>
         </div>
@@ -81,7 +81,7 @@
     <!-- Product Grid -->
     <section class="catalog-grid-section">
         <div class="loading-state text-center" *ngIf="loading" style="padding: 48px;">
-            <p>Cargando catálogo de prendas...</p>
+            <p>Cargando catálogo de Nova Shop...</p>
         </div>
 
         <div class="error-state text-center" *ngIf="errorMessage" style="padding: 48px; color: #dc2626;">
@@ -110,7 +110,7 @@
                     <img 
                       [alt]="prod.nombre" 
                       class="catalog-product-img" 
-                      [src]="prod.imagenUrl || 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop'"
+                      [src]="prod.imagenUrl || '/img/img1.webp'"
                       onerror="this.src='/img/img1.webp'"
                       loading="lazy"
                     >
@@ -120,6 +120,7 @@
                     <div class="catalog-badges" *ngIf="prod.stock === 0">
                         <span class="catalog-badge-surface">AGOTADO</span>
                     </div>
+
                     <div class="catalog-quick-add-wrapper">
                         <button class="catalog-quick-add-btn" (click)="onAddToCart(prod, $event)">
                             <span class="material-symbols-outlined" style="font-size: 18px;">add_shopping_cart</span> AGREGAR A BOLSA
@@ -143,5 +144,63 @@
         </div>
         
     </section>
+
+    <!-- Modal Detalle de Prenda -->
+    <div class="product-modal-overlay" *ngIf="productoSeleccionado" (click)="cerrarModal()">
+        <div class="product-modal-card" (click)="$event.stopPropagation()">
+            <button type="button" class="product-modal-close" (click)="cerrarModal()" aria-label="Cerrar">✕</button>
+
+            <div class="product-modal-grid">
+                <div class="product-modal-gallery">
+                    <div class="product-modal-main-img-wrap">
+                        <img
+                          [src]="productoSeleccionado.imagenUrl || '/img/img1.webp'"
+                          [alt]="productoSeleccionado.nombre"
+                          onerror="this.src='/img/img1.webp'"
+                          class="product-modal-main-img"
+                        />
+                    </div>
+                </div>
+
+                <div class="product-modal-info">
+                    <div class="product-modal-tags">
+                        <span class="tag-brand">NOVA SHOP</span>
+                        <span class="tag-cat" *ngIf="productoSeleccionado.categoria">{{ productoSeleccionado.categoria }}</span>
+                        <span class="tag-gen" *ngIf="productoSeleccionado.genero">{{ productoSeleccionado.genero }}</span>
+                    </div>
+
+                    <h2 class="product-modal-title">{{ productoSeleccionado.nombre }}</h2>
+                    <p class="product-modal-price">S/. {{ productoSeleccionado.precio | number:'1.2-2' }} PEN</p>
+                    <p class="product-modal-desc">{{ productoSeleccionado.descripcion }}</p>
+
+                    <p class="product-modal-stock">
+                        Disponibilidad:
+                        <strong [style.color]="productoSeleccionado.stock > 0 ? '#16a34a' : '#dc2626'">
+                            {{ productoSeleccionado.stock > 0 ? productoSeleccionado.stock + ' unidades en stock' : 'Agotado' }}
+                        </strong>
+                    </p>
+
+                    <div class="product-modal-qty" *ngIf="productoSeleccionado.stock > 0">
+                        <span>Cantidad:</span>
+                        <div class="qty-box">
+                            <button type="button" (click)="modalCantidad = modalCantidad > 1 ? modalCantidad - 1 : 1">-</button>
+                            <span>{{ modalCantidad }}</span>
+                            <button type="button" (click)="modalCantidad = modalCantidad < productoSeleccionado.stock ? modalCantidad + 1 : modalCantidad">+</button>
+                        </div>
+                    </div>
+
+                    <div class="product-modal-actions" *ngIf="productoSeleccionado.stock > 0">
+                        <button type="button" class="btn-modal-add" (click)="agregarDesdeModal(false)">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">add_shopping_cart</span>
+                            AGREGAR A BOLSA
+                        </button>
+                        <button type="button" class="btn-modal-buy" (click)="agregarDesdeModal(true)">
+                            COMPRAR AHORA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </main>

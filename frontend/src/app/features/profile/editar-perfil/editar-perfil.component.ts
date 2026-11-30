@@ -54,9 +54,9 @@ export class EditarPerfilComponent implements OnInit {
       } else {
         // Valores de simulación si no se ha iniciado sesión
         this.perfilForm.patchValue({
-          nombreCompleto: 'ALEXA VALENCIAGA',
-          correo: 'alexa@krystudio.com',
-          telefono: '+34 600 000 000'
+          nombreCompleto: 'Cliente Nova Shop',
+          correo: 'cliente@novashop.pe',
+          telefono: '+51 987 654 321'
         });
       }
     });
